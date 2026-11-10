@@ -1,0 +1,65 @@
+# CRESARIS GROUP — Apache equivalent of the nginx configuration.
+#
+# Place this file in the document root together with the contents of
+# `site/`. It covers the same ground: compression, caching, security
+# headers and correct MIME types for woff2.
+#
+# If the host runs nginx, use nginx/cresaris.group.conf instead — this file
+# is ignored by nginx.
+
+# ---------------------------------------------------------------- compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE image/svg+xml font/woff2
+</IfModule>
+
+# -------------------------------------------------------------------- caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault                          "access plus 1 hour"
+    ExpiresByType text/html                 "access plus 0 seconds"
+    ExpiresByType text/css                  "access plus 7 days"
+    ExpiresByType application/javascript    "access plus 7 days"
+    ExpiresByType image/svg+xml             "access plus 7 days"
+    ExpiresByType font/woff2                "access plus 30 days"
+    ExpiresByType text/plain                "access plus 1 day"
+    ExpiresByType application/xml           "access plus 1 day"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html)$">
+        Header set Cache-Control "public, max-age=0, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.(css|js|svg|woff2)$">
+        Header set Cache-Control "public, max-age=604800, must-revalidate"
+    </FilesMatch>
+
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+</IfModule>
+
+# ----------------------------------------------------------------- mime types
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+    AddType image/svg+xml .svg
+    AddCharset UTF-8 .html .css .js .svg .txt .xml
+</IfModule>
+
+# --------------------------------------------------------------- the three languages
+# One document serves all three languages: the ?lang= parameter is read by
+# the script on the client, so no rewrite rules are needed. The rule below
+# only makes the bare domain show the Russian version explicitly.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # /company.html?lang=kk and /company.html?lang=kz both open the Kazakh
+    # version — handled in assets/i18n.js, nothing to do here.
+</IfModule>
+
+# ------------------------------------------------------------------- character set
+AddDefaultCharset UTF-8
+DirectoryIndex index.html
