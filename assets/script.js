@@ -236,6 +236,7 @@
       { id: "moscow", label: "MOSCOW", lat: 55.7558, lon: 37.6173, anchor: "middle", dx: 0, dy: -18 },
       { id: "london", label: "LONDON", lat: 51.5072, lon: -0.1276, anchor: "end", dx: -12, dy: 18 },
       { id: "hongkong", label: "HONG KONG", lat: 22.3193, lon: 114.1694, anchor: "end", dx: -12, dy: -14 },
+      { id: "beijing", label: "BEIJING", lat: 39.9042, lon: 116.4074, anchor: "end", dx: -12, dy: 22 },
       { id: "frankfurt", label: "FRANKFURT", lat: 50.1109, lon: 8.6821, anchor: "start", dx: 12, dy: 22 },
       { id: "dubai", label: "DUBAI", lat: 25.2048, lon: 55.2708, anchor: "start", dx: 12, dy: 16 },
       { id: "singapore", label: "SINGAPORE", lat: 1.3521, lon: 103.8198, anchor: "end", dx: -12, dy: 18 }

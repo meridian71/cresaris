@@ -40,6 +40,8 @@ visitka/
 │   ├── favicon.svg
 │   ├── og-image.png
 │   └── fonts/
+├── deploy/
+│   └── manifest.txt
 └── card/
     └── index.html
 ```
@@ -66,7 +68,7 @@ visitka/
 - Конкретные фонды на сайте не называются. Используется обобщённая формулировка «международные фонды». Не добавлять имена, логотипы, ссылки, источники или количественные списки фондов без отдельного согласования.
 - Не заявлять о партнёрстве с фондами, аффилированности или гарантированном доступе к капиталу.
 - Комиссия: 3% от суммы сделки. Аванс: **$50 000**, не $250 000. Если в тексте ещё встречается `$250 000`, это старая версия.
-- Целевой размер сделки: `$35M — $1.5B`. Горизонт: до 5 лет. Ставка: 5–8% годовых. 6 равных траншей.
+- Целевой размер сделки: от `$5M+ / €5M+` (от 5 млн $/€ и выше), верхний предел не задаётся. Горизонт: до 5 лет. Ставка: 5–8% годовых. 6 равных траншей.
 
 ## Текущее состояние
 
@@ -82,12 +84,14 @@ visitka/
 - Мобильное меню: исправлены `visibility`, focus и `inert`.
 - Scrollspy: активный пункт сбрасывается при переходе к `#contact`.
 - Вымышленные телефон и Telegram удалены. Контакты ведут на email.
-- OG-картинка `assets/og-image.png` 1200×630 пересобрана: Cresaris Group, маршруты и все 7 городов, включая Гонконг.
+- OG-картинка `assets/og-image.png` 1200×630 пересобрана: Cresaris Group, маршруты и все 8 городов, включая Гонконг и Пекин; сумма на макете обновлена («От $5 млн / €5 млн и выше»).
+- Правки клиента от 23.10.2026 внесены (RU/EN/KZ): сумма «от $5 млн / €5 млн и выше», применимое право расширено международным правом и соглашениями в сфере экономики и инвестиций, Пекин добавлен на глобус, в бегущую строку и в статическую карту визитки, в FAQ добавлены повторное финансирование и спорные вопросы (международная площадка топового банка), диапазоны формы обновлены. OG-картинка перегенерирована 10.11.2026.
+- Создана папка `deploy/`: копии `index.html`, `privacy.html`, `terms.html`, `card/`, `assets/` для выгрузки на хостинг плюс `manifest.txt` с sha256. `_internal/` и `AGENTS.md` в деплой не входят.
 - Компактная визитка `card/index.html` создана и проверена на 1440/1280/390/320.
 - PDF `Road Map for Investment_updated.pdf` очищен от рублёвой строки; визуальный рендер и metadata проверены. Исходный PDF не изменён.
 - Форма получила `aria-describedby` для ошибок и `mailto`-fallback при отключённом JS.
 - Казахские глифы `ә ғ қ ң ө ұ ү һ і` проверены в font subsets.
-- Локальный git-репозиторий создан; remote и GitHub Pages пока не настроены.
+- История сайта перенесена в общий git-репозиторий в корне `visitka/`; отдельный репозиторий в `site1/.git` удалён.
 
 Не завершено:
 
@@ -108,8 +112,8 @@ visitka/
 - Глобус вращается мышью.
 - Линии между Астаной и городами динамически натягиваются.
 - Добавить Москву и Гонконг.
-- Города: Astana, Moscow, London, Hong Kong, Frankfurt, Dubai, Singapore.
-- Координаты: Astana `51.1694/71.4491`, Moscow `55.7558/37.6173`, London `51.5072/-0.1276`, Hong Kong `22.3193/114.1694`, Frankfurt `50.1109/8.6821`, Dubai `25.2048/55.2708`, Singapore `1.3521/103.8198`.
+- Города: Astana, Moscow, London, Hong Kong, Beijing, Frankfurt, Dubai, Singapore.
+- Координаты: Astana `51.1694/71.4491`, Moscow `55.7558/37.6173`, London `51.5072/-0.1276`, Hong Kong `22.3193/114.1694`, Beijing `39.9042/116.4074`, Frankfurt `50.1109/8.6821`, Dubai `25.2048/55.2708`, Singapore `1.3521/103.8198`.
 
 Реализация:
 
@@ -133,29 +137,26 @@ visitka/
 - Все контактные ссылки ведут на `invest.capital.center@gmail.com`.
 - Темы mailto переключаются на RU/EN/KZ через `data-mailto-subject`.
 - На сайте нет имён фондов, источников и количественных списков фондов.
-- На глобусе остаются Astana, Moscow, London, Hong Kong, Frankfurt, Dubai, Singapore.
+- На глобусе остаются Astana, Moscow, London, Hong Kong, Beijing, Frankfurt, Dubai, Singapore.
 - Правовые страницы доступны и корректно отображаются.
 - В PDF нет `₽` и слова «руб»; PDF корректно рендерится.
 - Валидная отправка формы не тестируется автоматически, чтобы не открывать mailto.
 
 Playwright-скрипты находятся во временной папке:
 
-- `C:\Users\Admin\AppData\Local\Temp\opencode\pw\qa.js`
-- `C:\Users\Admin\AppData\Local\Temp\opencode\pw\i18n-qa.js`
-- `C:\Users\Admin\AppData\Local\Temp\opencode\pw\mailto-check.js`
-- `C:\Users\Admin\AppData\Local\Temp\opencode\pw\card-qa.js`
-- `C:\Users\Admin\AppData\Local\Temp\opencode\pw\globe-check2.js`
-- `C:\Users\Admin\AppData\Local\Temp\opencode\pw\og.js`
+- `C:\Users\Admin\AppData\Local\Temp\opencode\pw\client-rev-qa.py` (QA правок клиента: три языка, глобус, форма, визитка)
+- `C:\Users\Admin\AppData\Local\Temp\opencode\og\og-preview.html` (макет OG 1200×630)
+- `C:\Users\Admin\AppData\Local\Temp\opencode\og\og.py` (рендер OG: открывает макет по `file://` и сохраняет `assets/og-image.png`)
 
 Они не входят в репозиторий. Если папка отсутствует, создать проверку заново.
 
-Источник OG-макета: `C:\Users\Admin\AppData\Local\Temp\opencode\og-preview.html`. `og.js` открывает его по `file://` и сохраняет `assets/og-image.png`.
+Источник OG-макета: `C:\Users\Admin\AppData\Local\Temp\opencode\og\og-preview.html`.
 
 ## Деплой
 
 Цель: GitHub Pages, публичный репозиторий.
 
-- Загружать весь проект, включая `card/` и `assets/`.
+- Загружать содержимое `deploy/` (в нём уже лежат `index.html`, `privacy.html`, `terms.html`, `card/`, `assets/`, `manifest.txt`). `_internal/` и `AGENTS.md` в выгрузку не входят.
 - Source: `main`, папка `/(root)`.
 - Полный сайт: `https://USERNAME.github.io/REPO/`
 - Визитка: `https://USERNAME.github.io/REPO/card/`
@@ -164,4 +165,4 @@ Playwright-скрипты находятся во временной папке:
 
 ## Git
 
-Репозиторий инициализирован локально, ветка `main`, remote не настроен. Не выполнять commit, push или создание PR без явной просьбы пользователя.
+Свой локальный репозиторий в `site1/.git` упразднён. История сайта (включая коммиты f4bf7fd и c1370e5 и правки 23.10.2026) влита поддеревом `site1/` в общий репозиторий в корне `visitka/` (ветка `main`). Дальнейшие коммиты делаются в корневом репозитории. Не выполнять commit, push или создание PR без явной просьбы пользователя.
