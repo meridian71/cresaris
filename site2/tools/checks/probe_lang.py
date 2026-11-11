@@ -25,7 +25,7 @@ PORT = 8814
 BASE = f"http://127.0.0.1:{PORT}"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
-PAGES = ("index", "process", "funds", "company", "documents")
+PAGES = ("index", "mechanics", "process", "funds", "company", "documents")
 
 PROBE = """
 <script>

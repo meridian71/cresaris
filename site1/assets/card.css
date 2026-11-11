@@ -245,7 +245,6 @@ h1 {
 h1 em {
   color: var(--brass-bright);
   font-style: italic;
-  white-space: nowrap;
 }
 
 .lede {

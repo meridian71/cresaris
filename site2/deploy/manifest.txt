@@ -4,7 +4,7 @@ languages: ru (default), en (?lang=en), kk/kz (?lang=kz)
 
 sha256                                                               bytes  path
 ed97f3331ea758fa959faaa4f67a10d5c80eb1d9058363d4b26f61623706dba2      3032  .htaccess
-efc8a8a3375647b93a7b2f93bc1e1d50055569b0e05eae53cbaccc9fb447b7fe     33495  assets/app.css
+1c53bb1626d27834bf5764ad6511b2d3df806982ea8db7d4c03f7ef6444c08b4     35072  assets/app.css
 819ed6d5dec759345ea8c9f06648bfef92cc803a810ee70bf1c638ce9db3ce6a       396  assets/favicon.svg
 f8c22ec1804bd6966b70f43ac7c327025645b4c09597117fca2a5a6c750106fe      6912  assets/fonts/ibm-plex-mono-400-cyrillic-ext.woff2
 7635422bd10ddbbcb0e0caa1154b928298f5c8319b8c00b30978d4395f4783ce      8356  assets/fonts/ibm-plex-mono-400-cyrillic.woff2
@@ -39,15 +39,16 @@ cb2c5eee2c0a43ff30d2365407c7bc8b20e3bd90720a4a64102ba0b328022a02     19580  asse
 3c56fe27718921294dd8573acbe5a2822d34dd55f5313437514e8bb33e00a6b7     15560  assets/fonts/ibm-plex-serif-600-latin-ext.woff2
 e279e4f8baa0d4634d98868092f2198ae0dcd9e142c935822c385b9843352a9b     20516  assets/fonts/ibm-plex-serif-600-latin.woff2
 22ac59595d92f728fc74a4753a0164ff4176a81c890c35909af96329e30a1341     10690  assets/fonts.css
-f079b3758c98dd17e3751395ca6e4542ce6736cdfdfa3916e017cf3229971805     27838  assets/i18n-dict.js
+6ae92e7856d1be91ccefb133957148984468b75295261d81f5ee7b3fc5adb638     28593  assets/i18n-dict.js
 977829bcbe437c77441f1e35d7795b38133c3910fad93bca29b6d2e9a1435e93      6817  assets/i18n.js
 bbe4dbffb768387e6a5dc381cb3298158775a1e23ed4ccd6959ac92cb1e123a6    344105  assets/og-image.png
-bb8ad3ef9f752514698589664bcfaaac48325cefaab56fdf6bf6147c6d7b25bb     21780  company.html
-72c4e4e41707a768efe75f96c679c49af24ca5f042bef5051453e1e6775b1043     27080  documents.html
-0c517ffdebbce7ed0d5ed390dcb038bba45f3443262c6147d2e92b63035ed759     34520  funds.html
-a0a6f4785a6ac58cec5824bc106c700068436d203b17a5a04c7f36c5b0f7254c     62004  index.html
-4fb153890c7d6077cbca6396f0ca1285c889d32b8a1c9e39601247408a8d8fe1     24227  process.html
+c4c7c240a8bd5f0bd3ebeb1c47381b88581e7a9ff0854bfe8a5624bfd9b6128a     21916  company.html
+db4f3faed5d4fba6c0c59f5639aedfa13abd7a6c52f21b506de3a296ae394947     26798  documents.html
+9891725ad45c863dffdb32b387db8a2b698a38904bd0e161a6a88df825af7374     34865  funds.html
+595d3733f9551cd751fc79a19eab748b9e2ee504db5ce4b781ec6c22a1f14024      9060  index.html
+f0835043d6a7cb3076029034d726100491b7667c208bd086afde87dce3af839c     61163  mechanics.html
+480a32320b789c7c15d6a7e04934b78bd4b903fb46adfd410be6cd49b03f9b54     24187  process.html
 481ca9d845af49ddab6f7eba690a700c2c1b8930b2b8cecf9870caf9544d265a        70  robots.txt
-974db40acd3b6f52a6d56d3dee4ebf637e1edcf2820918dfaefc3c84691be380       394  sitemap.xml
+e78e87e722b14b38e01d6abfc2a80ef9b147920adef7b8fb6bf2b098d1ee0b1f       443  sitemap.xml
 
-files: 46   bytes: 1247548   (1218 KiB)
+files: 47   bytes: 1258307   (1229 KiB)

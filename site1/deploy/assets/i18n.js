@@ -342,7 +342,7 @@
     "Cresaris Group — онлайн-визитка": "Cresaris Group — online card",
     "Онлайн-визитка Cresaris Group: капитал для проектов от $5 млн / €5 млн. Брокерский дом в Астане, AIFC — от первичного анализа до первого транша.": "Cresaris Group online card: capital for projects from $5M / €5M. Brokerage house in Astana, AIFC, from first review to first tranche.",
     "Брокерский дом · Cross-border capital": "Brokerage house · Cross-border capital",
-    "card.title": "Capital for projects <em>from&nbsp;$5&nbsp;M&nbsp;/&nbsp;€5&nbsp;M.</em>",
+    "card.title": "Capital for projects <em>from&nbsp;$5&nbsp;M /&nbsp;€5&nbsp;M.</em>",
     "Соединяем бизнес в Евразии с иностранными институциональными фондами — от первичного анализа до первого транша.": "We connect businesses across Eurasia with international institutional funds, from first review to first tranche.",
     "Размер сделки": "Transaction size",
     "Полная презентация": "Full presentation",

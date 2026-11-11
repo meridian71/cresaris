@@ -550,8 +550,8 @@ a { color: inherit; text-decoration: none; }
 
 .jurs {
   display: grid;
-  /* three columns so six jurisdictions fill two full rows with no gap cell */
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* four columns so eight jurisdictions fill two full rows with no gap cell */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
@@ -594,7 +594,8 @@ a { color: inherit; text-decoration: none; }
 
 .ftypes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  /* three columns so six mandate types fill two full rows with no gap cell */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--s-5);
 }
 .ftype {
@@ -691,7 +692,8 @@ a { color: inherit; text-decoration: none; }
 
 .ccards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  /* three columns so six cards fill two full rows with no gap cell */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
@@ -952,6 +954,57 @@ a { color: inherit; text-decoration: none; }
 .card__kv dt { color: var(--brass); font-size: 0.6rem; }
 .card__kv dd { margin: 0; font-size: 0.92rem; color: var(--fg-2); }
 
+/* ---------- shareable card page: the site root is the card ---------- */
+.cardpage {
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: var(--s-5) var(--s-4) var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+.cardpage__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.cardpage__eyebrow {
+  margin: 0;
+  color: var(--brass);
+  font-size: 0.63rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.cardpage__stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-6);
+}
+.cardpage .cardwrap { width: min(100%, 42rem); }
+.cardpage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+}
+.cardpage__legal {
+  margin: 0 auto;
+  max-width: 46rem;
+  text-align: center;
+  color: var(--fg-4);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
 /* key-value list */
 .kvs {
   display: grid;
@@ -1066,6 +1119,8 @@ a { color: inherit; text-decoration: none; }
 }
 .foot__mono { color: var(--fg-3); margin-bottom: 0.3rem; }
 .foot__link { display: block; color: var(--fg-2); font-size: 0.88rem; padding: 0.16rem 0; }
+/* contact links (company card, kv rows) */
+.kv__v a:hover, .card__contacts a:hover, .card__kv a:hover { color: var(--brass-hi); text-decoration: underline; text-underline-offset: .25em; }
 .foot__link:hover { color: var(--brass); }
 .foot__note { color: var(--fg-4); font-size: 0.8rem; line-height: 1.55; max-width: 40ch; }
 .foot__rule { max-width: var(--maxw); margin: var(--s-6) auto var(--s-4); height: 1px; background: var(--line); }
@@ -1117,6 +1172,7 @@ a { color: inherit; text-decoration: none; }
   .nav { display: none; }
   .masthead__main { gap: var(--s-4); }
   .jurs { grid-template-columns: 1fr; }
+  .ftypes, .ccards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .step,
   .steps--full .step { grid-template-columns: 3.2rem minmax(0, 1fr); }
   .scr { grid-template-columns: 3.2rem minmax(0, 1fr); }
@@ -1127,6 +1183,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 560px) {
   .kv { grid-template-columns: 1fr; gap: 0.2rem; border-right: 0; }
   .card__face { aspect-ratio: 1.5 / 1; }
+  .ftypes, .ccards { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1141,7 +1198,9 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media print {
-  .masthead, .foot, .hero__ticker, .grain, .skip-link, .card__toggle { display: none !important; }
+  .masthead, .foot, .hero__ticker, .grain, .skip-link, .card__toggle,
+  .cardpage__bar, .cardpage__actions, .cardwrap__bar { display: none !important; }
+  .cardpage { display: block; padding: 0; }
   body { background: #fff; color: #000; }
   .section, .section--dark { background: #fff; border: 0; }
   .card { perspective: none; aspect-ratio: auto; max-width: 100%; page-break-inside: avoid; }

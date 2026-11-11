@@ -33,9 +33,9 @@ BRAND = {
     "confidential_ru": "PRIVATE & CONFIDENTIAL",
     "confidential_en": "PRIVATE & CONFIDENTIAL",
     "confidential_kk": "PRIVATE & CONFIDENTIAL",
-    "period_ru": "Июнь / декабрь 2026",
-    "period_en": "June / December 2026",
-    "period_kk": "2026 жылғы маусым / желтоқсан",
+    "period_ru": "с июня 2026 по май 2027",
+    "period_en": "June 2026 to May 2027",
+    "period_kk": "2026 жылғы маусымнан 2027 жылғы мамырға дейін",
 }
 
 # ---------------------------------------------------------------- placeholders
@@ -43,23 +43,27 @@ PH = "[●]"
 
 # ---------------------------------------------------------------- company card
 COMPANY = {
-    "legal_name_ru": PH, "legal_name_en": PH, "legal_name_kk": PH,
-    "reg_number_ru": PH, "reg_number_en": PH, "reg_number_kk": PH,
-    "entity_ru": PH, "entity_en": PH, "entity_kk": PH,
+    "legal_name_ru": "Cresaris Group",
+    "legal_name_en": "Cresaris Group",
+    "legal_name_kk": "Cresaris Group",
+    "entity_ru": "AIFC-компания", "entity_en": "AIFC company", "entity_kk": "AIFC компаниясы",
     "jurisdiction_ru": "Англия и Уэльс / Республика Казахстан",
     "jurisdiction_en": "England and Wales / Republic of Kazakhstan",
     "jurisdiction_kk": "Англия және Уэльс / Қазақстан Республикасы",
-    "address_ru": PH, "address_en": PH, "address_kk": PH,
+    "address_ru": "Республика Казахстан, г. Астана, пр. Мәңгілік Ел, д. 55/18, блок C3.3, 1 этаж",
+    "address_en": "55/18 Məngilik El Ave, block C3.3, 1st floor, Astana, Republic of Kazakhstan",
+    "address_kk": "Қазақстан Республикасы, Астана қ., Мәңгілік Ел даңғылы, 55/18 үй, C3.3 блогы, 1 қабат",
     "role_ru": "Организатор и сопровождающий структуры финансирования. Компания не является публичным коммерческим банком и не принимает средства населения.",
     "role_en": "Originator and transaction agent. The company is not a public commercial bank and does not accept retail deposits.",
     "role_kk": "Қаржыландыру құрылымының ұйымдастырушысы және жүргізушісі. Компания ашық коммерциялық банк болып табылмайды және халық қаражатын қабылдамайды.",
-    "licence_ru": PH, "licence_en": PH, "licence_kk": PH,
-    "email_ru": PH, "email_en": PH, "email_kk": PH,
-    "phone_ru": PH, "phone_en": PH, "phone_kk": PH,
-    "web_ru": PH, "web_en": PH, "web_kk": PH,
-    "hours_ru": "Пн–Пт, 10:00–19:00 (GMT+1) · по предварительной записи",
-    "hours_en": "Mon–Fri, 10:00–19:00 (GMT+1) · by appointment",
-    "hours_kk": "Дс–Ср, 10:00–19:00 (GMT+1) · алдын ала жазылумен",
+    "licence_ru": "по запросу", "licence_en": "on request", "licence_kk": "сұрау бойынша",
+    "email_ru": "invest.capital.center@gmail.com",
+    "email_en": "invest.capital.center@gmail.com",
+    "email_kk": "invest.capital.center@gmail.com",
+    "web_ru": "cresaris.group", "web_en": "cresaris.group", "web_kk": "cresaris.group",
+    "hours_ru": "Пн–Пт, 10:00–19:00 (GMT+5) · по предварительной записи",
+    "hours_en": "Mon–Fri, 10:00–19:00 (GMT+5) · by appointment",
+    "hours_kk": "Дс–Жм, 10:00–19:00 (GMT+5) · алдын ала жазылумен",
     "languages_ru": "Русский, английский",
     "languages_en": "Russian, English",
     "languages_kk": "Орысша, ағылшынша, қазақша",
@@ -86,9 +90,9 @@ TERMS = [
          val_en="from $5m / €5m and above",
          val_kk="5 млн $/€ және одан жоғары",
          src="client",
-         note_ru="Правка клиента от 23.10.2026. Сумма и валюта (доллар США или евро) фиксируются в соглашении по каждому проекту; верхний предел не устанавливается.",
-         note_en="Client revision of 23 Oct 2026. The amount and the currency (US dollar or euro) are fixed in the agreement per project; no upper limit is set.",
-         note_kk="Клиенттің 23.10.2026 түзетуі. Сома мен валюта (АҚШ доллары немесе еуро) әр жоба бойынша келісімде бекітіледі; жоғарғы шек орнатылмайды."),
+         note_ru="Сумма и валюта (доллар США или евро) фиксируются в соглашении по каждому проекту; верхний предел не устанавливается.",
+         note_en="The amount and the currency (US dollar or euro) are fixed in the agreement per project; no upper limit is set.",
+         note_kk="Сома мен валюта (АҚШ доллары немесе еуро) әр жоба бойынша келісімде бекітіледі; жоғарғы шек орнатылмайды."),
     dict(key="currency",
          ru="Валюта", en="Currency", kk="Валюта",
          val_ru="EUR", val_en="EUR", val_kk="EUR", src="agreement",
@@ -160,9 +164,9 @@ TERMS = [
          val_en="International law and economic and investment agreements",
          val_kk="Халықаралық құқық және экономика мен инвестиция саласындағы келісімдер",
          src="client",
-         note_ru="Правка клиента от 23.10.2026: не только английское право. Применимое право определяется соглашением сторон; английское право может применяться наряду с международным правом и международными соглашениями в сфере экономики и инвестиций.",
-         note_en="Client revision of 23 Oct 2026: not English law alone. The governing law follows the parties' agreement; English law may apply alongside international law and international economic and investment agreements.",
-         note_kk="Клиенттің 23.10.2026 түзетуі: тек ағылшын құқығы емес. Қолданылатын құқық тараптардың келісімімен анықталады; ағылшын құқығы халықаралық құқықпен және экономика мен инвестиция саласындағы халықаралық келісімдермен қатар қолданылуы мүмкін."),
+         note_ru="Применимое право определяется соглашением сторон; английское право может применяться наряду с международным правом и международными соглашениями в сфере экономики и инвестиций.",
+         note_en="The governing law follows the parties' agreement; English law may apply alongside international law and international economic and investment agreements.",
+         note_kk="Қолданылатын құқық тараптардың келісімімен анықталады; ағылшын құқығы халықаралық құқықпен және экономика мен инвестиция саласындағы халықаралық келісімдермен қатар қолданылуы мүмкін."),
     dict(key="cp",
          ru="Условия до выдачи", en="Conditions precedent", kk="Беруге дейінгі шарттар",
          val_ru="KYC/AML, бенефициары, реквизиты счёта",
@@ -177,9 +181,9 @@ TERMS = [
          val_en="International platform of a top-tier bank",
          val_kk="Жетекші банктің халықаралық алаңы",
          src="client",
-         note_ru="Дополнительная опция (правка клиента от 23.10.2026): решение спорных вопросов возможно в любом топовом банке на международной площадке; стоимость решения зависит от уровня сложности.",
-         note_en="An additional option (client revision of 23 Oct 2026): disputes can be resolved on the international platform of any top-tier bank; the cost depends on the level of complexity.",
-         note_kk="Қосымша опция (клиенттің 23.10.2026 түзетуі): дауларды кез келген жетекші банктің халықаралық алаңында шешуге болады; шешімнің құны күрделілік деңгейіне байланысты."),
+         note_ru="Дополнительная опция: решение спорных вопросов возможно в любом топовом банке на международной площадке; стоимость решения зависит от уровня сложности.",
+         note_en="An additional option: disputes can be resolved on the international platform of any top-tier bank; the cost depends on the level of complexity.",
+         note_kk="Қосымша опция: дауларды кез келген жетекші банктің халықаралық алаңында шешуге болады; шешімнің құны күрделілік деңгейіне байланысты."),
 ]
 
 # ---------------------------------------------------------------- process
@@ -251,7 +255,6 @@ STEPS = [
 # Public-facing material does NOT name individual funds. The pool is
 # described by jurisdiction, type and mandate — the counterparty list stays
 # internal to the screening process.
-FUND_COUNT = 63
 JURISDICTIONS = [
     dict(cc="KZ", ru="Казахстан", en="Kazakhstan", kk="Қазақстан", n=10,
          ru_txt="AIFC и локальный рынок: управляющие активами, брокеры, банковские инвестиционные подразделения, управляющие пенсионными активами.",
@@ -269,10 +272,10 @@ JURISDICTIONS = [
          ru_txt="Государственный инвестиционный портфель, управляющие активами с азиатской специализацией, компании прямых инвестиций и структурированного кредита.",
          en_txt="A sovereign investment portfolio, Asia-specialist asset managers, private equity firms and structured credit providers.",
          kk_txt="Мемлекеттік инвестициялық портфель, азиялық мамандандырылған активтер басқарушылары, тікелей инвестициялар компаниялары мен құрылымдық несие операторлары."),
-    dict(cc="CN", ru="Китай", en="China", kk="Қытай", n=0,
-         ru_txt="Материковый Китай: государственные инвестиционные компании и инвестиционные подразделения банков. Отбор профилей в работе: короткий список формируется под конкретный проект.",
-         en_txt="Mainland China: state investment companies and banks' investment arms. Profile screening is in progress: a shortlist is built for a specific project.",
-         kk_txt="Қытай: мемлекеттік инвестициялық компаниялар мен банктердің инвестициялық бөлімдері. Профильдерді іріктеу жұмысы жүріп жатыр: қысқа тізім нақты жоба бойынша құрылады."),
+    dict(cc="CN", ru="Китай", en="China", kk="Қытай", n=9,
+         ru_txt="Материковый Китай и Макау: суверенные и государственные инвестиционные компании, инвестиционные подразделения банков, управляющие активами.",
+         en_txt="Mainland China and Macau: sovereign and state investment companies, banks' investment arms and asset managers.",
+         kk_txt="Қытай және Макау: суверендік және мемлекеттік инвестициялық компаниялар, банктердің инвестициялық бөлімдері, активтер басқарушылары."),
     dict(cc="DE", ru="Германия", en="Germany", kk="Германия", n=12,
          ru_txt="Регулируемая экосистема: глобальные управляющие активами, кооперативные и банковские УК, специалисты по облигациям и мультиассету, family office и private equity.",
          en_txt="A regulated ecosystem: global asset managers, cooperative and bank-owned managers, fixed income and multi-asset specialists, family offices and private equity.",
@@ -281,7 +284,14 @@ JURISDICTIONS = [
          ru_txt="Суверенные фонды и государственные инвестиционные компании Абу-Даби, дифференцированные фонды и инвестиционные банки Дубая.",
          en_txt="Abu Dhabi sovereign funds and state investment companies, diversified funds and Dubai investment banks.",
          kk_txt="Абу-Даби суверендік қорлары мен мемлекеттік инвестициялық компаниялары, дифференциалды қорлар мен Дубай инвестициялық банктері."),
+    dict(cc="US", ru="Соединённые Штаты", en="United States", kk="АҚШ", n=11,
+         ru_txt="Фонды и управляющие США: глобальные управляющие активами, фонды прямых инвестиций, кредитные фонды и институциональные брокеры.",
+         en_txt="US funds and managers: global asset managers, private equity funds, credit funds and institutional brokers.",
+         kk_txt="АҚШ қорлары мен басқарушылары: жаһандық активтер басқарушылары, тікелей инвестициялар қорлары, несиелік қорлар және институционалдық брокерлер."),
 ]
+
+# Pool size is derived from the per-jurisdiction counts, never hardcoded.
+FUND_COUNT = sum(j["n"] for j in JURISDICTIONS)
 
 FUND_TYPES = [
     dict(ru="Управляющие активами", en="Asset managers", kk="Активтер басқарушылары",
@@ -313,9 +323,8 @@ FUND_TYPES = [
          kk_txt="Жеке клиенттердің капиталын және тікелей инвестициялар мандаты бар family office-ті басқару."),
 ]
 
-# Deliberately empty slots: the grid is sized for eight cards, two of which
-# stay unfilled until the screening produces the corresponding mandate.
-FUND_TYPE_SLOTS = 8
+# The grid renders the actual number of mandate types; no placeholder slots.
+FUND_TYPE_SLOTS = 6
 
 # The screening criteria — the substance that replaces the name list.
 SCREENING = [
@@ -350,9 +359,9 @@ OFFICES = [
     dict(city_ru="Лондон", city_en="London", city_kk="Лондон", code="LON",
          country_ru="Великобритания", country_en="United Kingdom",
          country_kk="Ұлы Британия",
-         addr_ru="35 New Broad Street, London EC2M 1NH, United Kingdom",
-         addr_en="35 New Broad Street, London EC2M 1NH, United Kingdom",
-         addr_kk="35 New Broad Street, London EC2M 1NH, Ұлы Британия"),
+         addr_ru="33 New Broad Street, London EC2M 1NH, United Kingdom",
+         addr_en="33 New Broad Street, London EC2M 1NH, United Kingdom",
+         addr_kk="33 New Broad Street, London EC2M 1NH, Ұлы Британия"),
 ]
 
 # ---------------------------------------------------------------- AIFC panel
@@ -405,5 +414,5 @@ COMPLIANCE = [
          body_kk="Шарттар, құрылым және мәміле мәліметтеріне қатаң құпиялылық; үшінші тараптарға ашылу тек алдын ала жазбаша келіссөзбен, заң талап ететін жағдайларды қоспағанда."),
 ]
 
-# The compliance grid is sized for eight cards; two remain empty.
-COMPLIANCE_SLOTS = 8
+# The compliance grid renders the actual number of cards; no placeholder slots.
+COMPLIANCE_SLOTS = 6

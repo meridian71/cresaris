@@ -64,14 +64,18 @@ def juris_count_spans(j):
     return f'<span data-ru="{esc(ru)}" data-en="{esc(en)}" data-kk="{esc(kk)}"></span>'
 
 
-def head(page):
+def head(page, compact=False):
     """Page shell. The title and description follow the active language —
-    the Russian text is the fallback for a browser without JavaScript."""
+    the Russian text is the fallback for a browser without JavaScript.
+
+    compact=True is the shareable business card served at the site root:
+    no site navigation, the card is the page, and the wordmark plus the
+    button under it lead to the full website."""
     base = C.BRAND["base_url"]
-    canon = f"{base}/{page}.html"
+    canon = f"{base}/" if page == "card" else f"{base}/{page}.html"
     title = I18N["ru"][f"title_{page}"]
     desc = I18N["ru"][f"desc_{page}"]
-    return f"""<!DOCTYPE html>
+    head_html = f"""<!DOCTYPE html>
 <html lang="ru" data-lang="ru">
 <head>
 <meta charset="utf-8">
@@ -94,10 +98,10 @@ def head(page):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{base}/assets/og-image.png">
 <meta name="theme-color" content="#090e13">
-<link rel="alternate" hreflang="ru" href="{esc(base)}/{esc(page)}.html">
-<link rel="alternate" hreflang="en" href="{esc(base)}/{esc(page)}.html?lang=en">
-<link rel="alternate" hreflang="kk" href="{esc(base)}/{esc(page)}.html?lang=kz">
-<link rel="alternate" hreflang="x-default" href="{esc(base)}/{esc(page)}.html">
+<link rel="alternate" hreflang="ru" href="{esc(canon)}">
+<link rel="alternate" hreflang="en" href="{esc(canon)}?lang=en">
+<link rel="alternate" hreflang="kk" href="{esc(canon)}?lang=kz">
+<link rel="alternate" hreflang="x-default" href="{esc(canon)}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>document.documentElement.classList.add("js");</script>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-serif-400-cyrillic.woff2" crossorigin>
@@ -108,8 +112,34 @@ def head(page):
 <link rel="stylesheet" href="assets/app.css">
 <script src="assets/i18n-dict.js" defer></script>
 <script src="assets/i18n.js" defer></script>
-</head>
-<body>
+</head>"""
+    if compact:
+        return head_html + f"""<body>
+<a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="cardpage__bar">
+  <a class="wordmark" href="mechanics.html" aria-label="Cresaris Group — полная версия сайта" data-i18n-aria="full_aria">
+    <span class="wordmark__mark" aria-hidden="true">
+      <svg viewBox="0 0 44 44" width="44" height="44" focusable="false">
+        <path d="M22 2 L40 11 L40 22 L22 31 L4 22 L4 11 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M22 13 L31 18 L31 25 L22 30 L13 25 L13 18 Z" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/>
+        <circle cx="22" cy="22" r="2.6" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="wordmark__text">
+      <span class="wordmark__name">CRESARIS GROUP</span>
+      <span class="wordmark__sub mono" data-i18n="tagline">{esc(C.BRAND['tagline_ru'])}</span>
+    </span>
+  </a>
+  <!-- "kz" is the country code and reads better for the visitor, but the
+       attribute carries the ISO 639-1 code "kk" (see the i18n module). -->
+  <div class="lang" role="group" aria-label="Язык" data-i18n-aria="lang_aria">
+    <button type="button" class="lang__btn is-active" data-set-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" class="lang__btn" data-set-lang="en" aria-pressed="false">EN</button>
+    <button type="button" class="lang__btn" data-set-lang="kk" aria-pressed="false">KZ</button>
+  </div>
+</header>"""
+    return head_html + f"""<body>
 <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
 <div class="grain" aria-hidden="true"></div>
 <header class="masthead">
@@ -128,7 +158,7 @@ def head(page):
       </span>
     </a>
     <nav class="nav" aria-label="Основная навигация" data-i18n-aria="nav_aria">
-      <a href="index.html" data-nav="index" data-i18n="nav_index">Механика</a>
+      <a href="mechanics.html" data-nav="mechanics" data-i18n="nav_mechanics">Механика</a>
       <a href="process.html" data-nav="process" data-i18n="nav_process">Процесс</a>
       <a href="funds.html" data-nav="funds" data-i18n="nav_funds">Фонды</a>
       <a href="company.html" data-nav="company" data-i18n="nav_company">Визитка</a>
@@ -157,7 +187,6 @@ FOOTER = """
     <div class="foot__col">
       <h2 class="foot__h" data-i18n="foot_office">Офис</h2>
       <p class="mono foot__mono" data-i18n="cities">""" + esc(C.BRAND["cities_ru"]) + """</p>
-      <p class="mono foot__mono">""" + esc(C.PH) + """ · """ + esc(C.PH) + """</p>
     </div>
     <div class="foot__col">
       <h2 class="foot__h" data-i18n="foot_docs">Документы</h2>
@@ -245,12 +274,12 @@ def build_index():
             <span class="mono deal__no">PRIVATE &amp; CONFIDENTIAL</span>
           </div>
           <dl class="deal__grid">
-            <div><dt data-ru="Сумма" data-en="Amount" data-kk="Сома"></dt><dd class="mono">EUR 0000</dd></div>
+            <div><dt data-ru="Сумма" data-en="Amount" data-kk="Сома"></dt><dd class="mono" data-ru="от $5 млн / €5 млн" data-en="from $5m / €5m" data-kk="5 млн $/€ және одан жоғары">от $5 млн / €5 млн</dd></div>
             <div><dt data-ru="Транши" data-en="Tranches" data-kk="Транштар"></dt><dd class="mono">6</dd></div>
             <div><dt data-ru="Ставка" data-en="Rate" data-kk="Пайыз"></dt><dd class="mono">6,50%–8,00%</dd></div>
             <div><dt data-ru="Срок" data-en="Term" data-kk="Мерзім"></dt><dd class="mono">3–5 лет</dd></div>
           </dl>
-          <p class="deal__note" data-i18n="deal_note">Черновик соглашения с заполнителями. Все параметры — предмет переговоров и подписываемого договора.</p>
+          <p class="deal__note" data-i18n="deal_note">Проект соглашения: все параметры — предмет переговоров и подписываемого договора.</p>
         </div>
       </div>
     </div>
@@ -282,7 +311,7 @@ def build_index():
 {terms_rows}
       </tbody>
     </table>
-    <p class="legend mono" data-i18n="legend">A — Unsecured Targeted Investment Agreement (проект). R — Road Map for Investment (стратегия финансирования). C — правка клиента от 23 октября 2026.</p>
+    <p class="legend mono" data-i18n="legend">A — Unsecured Targeted Investment Agreement (проект). R — Road Map for Investment (стратегия финансирования). C — подтверждено клиентом.</p>
   </section>
 
   <section class="section section--dark" id="pool">
@@ -436,7 +465,7 @@ def build_funds():
     <div class="section__head">
       <span class="mono section__idx">01</span>
       <h2 class="section__h" data-i18n="jur_h">Юрисдикции пула</h2>
-      <p class="section__sub" data-i18n="jur_sub">Семь рынков, в которых сформирован пул; отбор по Китаю продолжается. География определяет не только валюту, но и то, как проходит платёж и какие требования предъявляет регулятор получателя.</p>
+      <p class="section__sub" data-i18n="jur_sub">Семь рынков, в которых сформирован пул. География определяет не только валюту, но и то, как проходит платёж и какие требования предъявляет регулятор получателя.</p>
     </div>
     <div class="jurs">
 {juris}
@@ -506,23 +535,26 @@ def build_company():
       </div>""" for k_ru, k_en, k_kk, v_ru, v_en, v_kk in [
         ("Юридическое лицо", "Legal entity", "Заңды тұлға", C.COMPANY["legal_name_ru"], C.COMPANY["legal_name_en"], C.COMPANY["legal_name_kk"]),
         ("Организационно-правовая форма", "Legal form", "Ұйымдық-құқықтық нұсқа", C.COMPANY["entity_ru"], C.COMPANY["entity_en"], C.COMPANY["entity_kk"]),
-        ("Регистрационный номер", "Registration number", "Тіркеу нөмірі", C.COMPANY["reg_number_ru"], C.COMPANY["reg_number_en"], C.COMPANY["reg_number_kk"]),
         ("Юрисдикция", "Jurisdiction", "Юрисдикция", C.COMPANY["jurisdiction_ru"], C.COMPANY["jurisdiction_en"], C.COMPANY["jurisdiction_kk"]),
+        ("Адрес", "Address", "Мекенжай", C.COMPANY["address_ru"], C.COMPANY["address_en"], C.COMPANY["address_kk"]),
         ("Офисы", "Offices", "Кеңселер", "Астана · Лондон", "Astana · London", "Астана · Лондон"),
         ("Лицензии", "Licences", "Лицензиялар", C.COMPANY["licence_ru"], C.COMPANY["licence_en"], C.COMPANY["licence_kk"]),
         ("Роль в сделке", "Role in the transaction", "Мәміледегі рөлі", C.COMPANY["role_ru"], C.COMPANY["role_en"], C.COMPANY["role_kk"]),
-        ("Почта", "Email", "Электрондық пошта", C.COMPANY["email_ru"], C.COMPANY["email_en"], C.COMPANY["email_kk"]),
-        ("Телефон", "Phone", "Телефон", C.COMPANY["phone_ru"], C.COMPANY["phone_en"], C.COMPANY["phone_kk"]),
         ("Сайт", "Website", "Веб-сайт", C.COMPANY["web_ru"], C.COMPANY["web_en"], C.COMPANY["web_kk"]),
         ("Часы работы", "Hours", "Жұмыс уақыты", C.COMPANY["hours_ru"], C.COMPANY["hours_en"], C.COMPANY["hours_kk"]),
         ("Языки", "Languages", "Тілдер", C.COMPANY["languages_ru"], C.COMPANY["languages_en"], C.COMPANY["languages_kk"]),
     ])
+    email_row = f"""      <div class="kv reveal">
+        <dt class="kv__k mono"><span data-ru="Почта" data-en="Email" data-kk="Электрондық пошта"></span></dt>
+        <dd class="kv__v"><a href="mailto:{esc(C.COMPANY['email_ru'])}">{esc(C.COMPANY['email_ru'])}</a></dd>
+      </div>"""
+    rows = rows + "\n" + email_row
     return f"""
 <main id="main">
   <section class="pagehead pagehead--card">
     <p class="pagehead__eyebrow mono" data-i18n="ph_company">Company card · {esc(C.BRAND['cities_ru'])}</p>
     <h1 class="pagehead__h" data-ru="Онлайн-визитка" data-en="Online company card" data-kk="Онлайн-визитка">Онлайн-визитка</h1>
-    <p class="pagehead__lead" data-i18n="ph_company_lead">Постоянный адрес компании: реквизиты, роль в структуре, лицензии, контакты и то, что должно быть видно контрагенту до первого письма. Поля, отмеченные как заполнители, намеренно оставлены незаполненными до подтверждения регистрационных данных.</p>
+    <p class="pagehead__lead" data-i18n="ph_company_lead">Постоянный адрес компании: реквизиты, роль в структуре, лицензии, контакты и то, что должно быть видно контрагенту до первого письма.</p>
   </section>
 
   <section class="section">
@@ -538,8 +570,7 @@ def build_company():
             <p class="card__cities mono" data-ru="Лондон · Астана" data-en="London · Astana" data-kk="Лондон · Астана"></p>
           </div>
           <div class="card__contacts mono">
-            <span><b>E</b> {esc(C.COMPANY['email_ru'])}</span>
-            <span><b>T</b> {esc(C.COMPANY['phone_ru'])}</span>
+            <span><b>E</b> <a href="mailto:{esc(C.COMPANY['email_ru'])}">{esc(C.COMPANY['email_ru'])}</a></span>
             <span><b>W</b> {esc(C.COMPANY['web_ru'])}</span>
           </div>
         </div>
@@ -549,9 +580,8 @@ def build_company():
             <span class="mono" data-ru="AIFC · City of London" data-en="AIFC · City of London" data-kk="AIFC · Лондон Сити">AIFC · City of London</span>
           </div>
           <dl class="card__kv">
-            <div><dt class="mono">E</dt><dd>{esc(C.PH)}</dd></div>
-            <div><dt class="mono">T</dt><dd>{esc(C.PH)}</dd></div>
-            <div><dt class="mono">L</dt><dd>{esc(C.PH)}</dd></div>
+            <div><dt class="mono">E</dt><dd><a href="mailto:{esc(C.COMPANY['email_ru'])}">{esc(C.COMPANY['email_ru'])}</a></dd></div>
+            <div><dt class="mono">L</dt><dd><span data-ru="по запросу" data-en="on request" data-kk="сұрау бойынша">по запросу</span></dd></div>
           </dl>
           <div class="card__bottom mono">
             <span data-ru="{esc(C.COMPANY['updated_ru'])}" data-en="{esc(C.COMPANY['updated_en'])}" data-kk="{esc(C.COMPANY['updated_kk'])}">{esc(C.COMPANY['updated_ru'])}</span>
@@ -560,7 +590,7 @@ def build_company():
       </div>
       <div class="cardwrap__bar">
         <button type="button" class="card__toggle" data-card-toggle aria-pressed="false" data-ru="Показать оборот" data-en="Show reverse" data-kk="Артқы жағын көрсету">Показать оборот</button>
-        <p class="cardwrap__note" data-i18n="card_flip_note">Карточка переворачивается по наведению. Обе стороны содержат только подтверждённые сведения; незаполненные поля отмечены как заполнители.</p>
+        <p class="cardwrap__note" data-i18n="card_flip_note">Карточка переворачивается по наведению. Обе стороны содержат только подтверждённые сведения.</p>
       </div>
     </div>
   </section>
@@ -593,8 +623,8 @@ def build_company():
     </div>
     <div class="notes">
       <article class="note reveal">
-        <h3 class="note__t" data-ru="Заполнители — намеренно" data-en="Placeholders — deliberately" data-kk="Толтырылмаған өрістер — әдейі"></h3>
-        <p class="note__b" data-ru="Юридическое лицо, регистрационный номер, адрес, лицензии и контакты не публикуются, пока не подтверждены документально. Пустое поле честнее неверного реквизита." data-en="The legal entity, registration number, address, licences and contacts are not published until confirmed by documents. An empty field is more honest than a wrong detail." data-kk="Заңды тұлға, тіркеу нөмірі, мекенжай, лицензиялар және байланыс құжатпен расталғанша жарияланбайды. Бос өріс қате деректерден шынайы."></p>
+        <h3 class="note__t" data-ru="Реквизиты — по данным клиента" data-en="Details — as provided by the client" data-kk="Деректер — клиенттің мәліметтері бойынша">Реквизиты — по данным клиента</h3>
+        <p class="note__b" data-ru="Реквизиты и контакты приведены по данным клиента. Регистрационный номер не публикуется; лицензионный статус — по запросу." data-en="The details and contacts are given as provided by the client. The registration number is not published; the licence status is available on request." data-kk="Деректер мен байланыс клиенттің мәліметтері бойынша келтірілген. Тіркеу нөмірі жарияланбайды; лицензиялық мәртебе — сұрау бойынша."></p>
       </article>
       <article class="note reveal">
         <h3 class="note__t" data-ru="Роль раскрыта прямо" data-en="The role is stated plainly" data-kk="Рөль ашық айтылған"></h3>
@@ -607,6 +637,71 @@ def build_company():
     </div>
   </section>
 </main>
+"""
+
+
+def build_card():
+    """Standalone business card served at the site root. The flipping card
+    is the whole page; whoever is interested follows the button to the
+    full website (mechanics.html)."""
+    email = esc(C.COMPANY["email_ru"])
+    return f"""
+<main id="main" class="cardpage">
+  <h1 class="cardpage__eyebrow mono" data-i18n="card_h1">Онлайн-визитка</h1>
+
+  <div class="cardpage__stage">
+    <div class="cardwrap">
+      <div class="card">
+        <div class="card__face card__face--front">
+          <div class="card__top">
+            <span class="card__brand">CRESARIS GROUP</span>
+            <span class="mono card__conf">{esc(C.BRAND['confidential_ru'])}</span>
+          </div>
+          <div class="card__mid">
+            <p class="card__role" data-ru="Инвестиционное финансирование · Структурирование" data-en="Investment financing · Structuring" data-kk="Инвестициялық қаржыландыру · Құрылымдау">Инвестиционное финансирование · Структурирование</p>
+            <p class="card__cities mono" data-ru="Лондон · Астана" data-en="London · Astana" data-kk="Лондон · Астана">Лондон · Астана</p>
+          </div>
+          <div class="card__contacts mono">
+            <span><b>E</b> <a href="mailto:{email}">{email}</a></span>
+            <span><b>W</b> {esc(C.COMPANY['web_ru'])}</span>
+          </div>
+        </div>
+        <div class="card__face card__face--back">
+          <div class="card__top">
+            <span class="mono" data-ru="{esc(C.BRAND['cities_ru'])}" data-en="{esc(C.BRAND['cities_en'])}" data-kk="{esc(C.BRAND['cities_kk'])}"></span>
+            <span class="mono" data-ru="AIFC · City of London" data-en="AIFC · City of London" data-kk="AIFC · Лондон Сити"></span>
+          </div>
+          <dl class="card__kv">
+            <div><dt class="mono">E</dt><dd><a href="mailto:{email}">{email}</a></dd></div>
+            <div><dt class="mono">W</dt><dd>{esc(C.COMPANY['web_ru'])}</dd></div>
+            <div><dt class="mono">L</dt><dd><span data-ru="по запросу" data-en="on request" data-kk="сұрау бойынша"></span></dd></div>
+            <div><dt class="mono">H</dt><dd><span data-ru="{esc(C.COMPANY['hours_ru'])}" data-en="{esc(C.COMPANY['hours_en'])}" data-kk="{esc(C.COMPANY['hours_kk'])}"></span></dd></div>
+          </dl>
+          <div class="card__bottom mono">
+            <span data-ru="{esc(C.COMPANY['updated_ru'])}" data-en="{esc(C.COMPANY['updated_en'])}" data-kk="{esc(C.COMPANY['updated_kk'])}"></span>
+          </div>
+        </div>
+      </div>
+      <div class="cardwrap__bar">
+        <button type="button" class="card__toggle" data-card-toggle aria-pressed="false" data-ru="Показать оборот" data-en="Show reverse" data-kk="Артқы жағын көрсету">Показать оборот</button>
+        <p class="cardwrap__note" data-i18n="card_flip_note">Карточка переворачивается по наведению. Обе стороны содержат только подтверждённые сведения.</p>
+      </div>
+    </div>
+
+    <div class="cardpage__actions">
+      <a class="btn btn--solid btn--lg" href="mechanics.html"><span data-i18n="card_to_site">Перейти на основной сайт</span></a>
+      <a class="btn btn--ghost" href="mailto:{email}"><span data-i18n="card_write">Написать нам</span></a>
+    </div>
+  </div>
+
+  <p class="cardpage__legal" data-i18n="foot_legal_text">Материалы носят исключительно информационный характер, не являются публичной офертой, инвестиционной рекомендацией или предложением финансовых услуг. Решение о финансировании принимает инвестор и компетентный орган получателя.</p>
+</main>
+"""
+
+
+CARD_TAIL = """
+</body>
+</html>
 """
 
 
@@ -624,9 +719,9 @@ def build_documents():
         doc_card(
             "Проект инвестиционного соглашения", "Draft investment agreement",
             "Инвестициялық келіссөз жобасы",
-            "Unsecured Targeted Investment Agreement · No. LA 00000/000000 · 20 разделов + 3 приложения",
-            "Unsecured Targeted Investment Agreement · No. LA 00000/000000 · 20 sections + 3 schedules",
-            "Unsecured Targeted Investment Agreement · No. LA 00000/000000 · 20 бөлім + 3 қосымша",
+            "Unsecured Targeted Investment Agreement · 20 разделов + 3 приложения",
+            "Unsecured Targeted Investment Agreement · 20 sections + 3 schedules",
+            "Unsecured Targeted Investment Agreement · 20 бөлім + 3 қосымша",
             "Полный проект: стороны, рециталы, определения, транши, проценты, дефолт, комплаенс, применимое право, приложения. Именно из него взяты все параметры в разделе «Механика сделки».",
             "The full draft: parties, recitals, definitions, tranches, interest, default, compliance, governing law and schedules. Every parameter in the 'Deal mechanics' section is taken from it.",
             "Толық жоба: тараптар, преамбула, анықтамалар, транштар, пайыз, дефолт, комплайенс, қолданылатын құқық, қосымшалар. «Мәміле механикасы» бөліміндегі барлық параметрлер нақ осыдан алынған.",
@@ -634,9 +729,9 @@ def build_documents():
         doc_card(
             "Дорожная карта финансирования", "Financing road map",
             "Қаржыландыру жол картасы",
-            "Road Map for Investment · Июнь/декабрь 2026 · 10 пунктов",
-            "Road Map for Investment · June/December 2026 · 10 items",
-            "Road Map for Investment · 2026 жылғы маусым/желтоқсан · 10 тармақ",
+            "Road Map for Investment · с июня 2026 по май 2027 · 10 пунктов",
+            "Road Map for Investment · June 2026 to May 2027 · 10 items",
+            "Road Map for Investment · 2026 жылғы маусымнан 2027 жылғы мамырға дейін · 10 тармақ",
             "Стратегия финансирования проектов от $5 млн / €5 млн и выше: порядок действий, индивидуальный аванс, срок первого транша, ставка, отдельный рабочий план для российских проектов. Финансирование, в том числе российских проектов, предлагается в рамках международного права и международных соглашений в сфере экономики и инвестиций.",
             "The financing strategy for projects from $5m / €5m and above: sequence of steps, an advance set individually per project, first-tranche timing, rate, and the separate work plan for Russian projects. Financing, including Russian projects, is offered within international law and international economic and investment agreements.",
             "5 млн $/€ және одан жоғары жобаларды қаржыландыру стратегиясы: әрекет тәртібі, жеке аванс, бірінші транштың мерзімі, пайыздық мөлшер, ресейлік жобалар үшін бөлек жұмыс жоспары. Ресейлік жобаларды қоса алғанда, қаржыландыру халықаралық құқық пен экономика және инвестиция саласындағы халықаралық келісімдер аясында ұсынылады.",
@@ -644,7 +739,7 @@ def build_documents():
         doc_card(
             "Пул международных фондов", "International fund pool",
             "Халықаралық қорлар пулі",
-            f"{C.FUND_COUNT} профилей · {len(C.JURISDICTIONS)} юрисдикций",
+            f"{C.FUND_COUNT} профиля · {len(C.JURISDICTIONS)} юрисдикций",
             f"{C.FUND_COUNT} profiles · {len(C.JURISDICTIONS)} jurisdictions",
             f"{C.FUND_COUNT} профиль · {len(C.JURISDICTIONS)} юрисдикция",
             "Источник капитала: международный пул управляющих активами, суверенных фондов, прямых инвестиций, брокеров и альтернативных стратегий, отобранный по лицензии, мандату и юрисдикции.",
@@ -696,7 +791,7 @@ def build_documents():
 {terms_rows}
       </tbody>
     </table>
-    <p class="legend mono" data-i18n="legend">A — Unsecured Targeted Investment Agreement (проект). R — Road Map for Investment (стратегия финансирования). C — правка клиента от 23 октября 2026.</p>
+    <p class="legend mono" data-i18n="legend">A — Unsecured Targeted Investment Agreement (проект). R — Road Map for Investment (стратегия финансирования). C — подтверждено клиентом.</p>
   </section>
 
   <section class="section section--dark">
@@ -711,7 +806,7 @@ def build_documents():
       </article>
       <article class="note reveal">
         <h3 class="note__t" data-ru="Что не публикуется" data-en="What is not published" data-kk="Жарияланбайтын"></h3>
-        <p class="note__b" data-ru="Сайты и контакты фондов, заполнители реквизитов, любые утверждения о согласии конкретной компании работать с российскими активами или с европейским капиталом." data-en="Fund websites and contacts, placeholders in the company details, and any claim that a particular company agrees to work with Russian assets or with European capital." data-kk="Қорлардың сайттары мен байланыстары, компания деректеріндегі толтырылмаған өрістер және нақты компанияның ресейлік активтермен немесе еуропалық капиталмен жұмыс істеуге келіскені туралы кез келген мәлімдеме."></p>
+        <p class="note__b" data-ru="Сайты и контакты фондов, любые утверждения о согласии конкретной компании работать с российскими активами или с европейским капиталом." data-en="Fund websites and contacts, and any claim that a particular company agrees to work with Russian assets or with European capital." data-kk="Қорлардың сайттары мен байланыстары және нақты компанияның ресейлік активтермен немесе еуропалық капиталмен жұмыс істеуге келіскені туралы кез келген мәлімдеме."></p>
       </article>
       <article class="note reveal">
         <h3 class="note__t" data-ru="Почему так" data-en="Why" data-kk="Неге осындай"></h3>
@@ -724,7 +819,8 @@ def build_documents():
 
 
 PAGES = [
-    ("index.html", "index", build_index),
+    ("index.html", "card", build_card),
+    ("mechanics.html", "mechanics", build_index),
     ("process.html", "process", build_process),
     ("funds.html", "funds", build_funds),
     ("company.html", "company", build_company),
@@ -742,7 +838,10 @@ def main():
 
     problems = []
     for page, key, builder in PAGES:
-        html_doc = head(key) + builder() + FOOTER
+        if key == "card":
+            html_doc = head(key, compact=True) + builder() + CARD_TAIL
+        else:
+            html_doc = head(key) + builder() + FOOTER
         html_doc = SPAN_RE.sub(fill_ru, html_doc)
         problems += check_langs(html_doc, page)
         (OUT / page).write_text(html_doc, encoding="utf-8")
@@ -755,7 +854,9 @@ def main():
         raise SystemExit(f"сборка остановлена: {len(problems)} непереведённых фрагментов")
 
     base = C.BRAND["base_url"]
-    urls = "".join(f"<url><loc>{base}/{p[0]}</loc></url>" for p in PAGES)
+    urls = "".join(
+        f"<url><loc>{base + '/' if p[0] == 'index.html' else base + '/' + p[0]}</loc></url>"
+        for p in PAGES)
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

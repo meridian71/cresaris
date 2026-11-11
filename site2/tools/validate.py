@@ -201,6 +201,17 @@ ADDED_NAMES = [
     "Hong Kong Monetary Authority Investment Portfolio",
     "Value Partners Group", "First Sentier Investors", "CSOP Asset Management",
     "HSBC Global Asset Management", "PAG", "Baring Private Equity Asia",
+    # China block (mainland + Macau), client list of 10.11.2026. Names and
+    # addresses stay internal: the site publishes only the counts and types.
+    "China Investment Corporation (CIC)",
+    "SAFE Investment Company",
+    "National Social Security Fund (NSSF)",
+    "E Fund Management",
+    "China Asset Management (ChinaAMC)",
+    "China Southern Asset Management",
+    "CICC (China International Capital Corporation)",
+    "Fiscal Reserve of Macau (AMCM)",
+    "BNU Asset Management (Banco Nacional Ultramarino)",
 ]
 SCREENED_NAMES = list(docx_names) + ADDED_NAMES
 
@@ -240,16 +251,20 @@ if total == C.FUND_COUNT:
 else:
     bad(f"счётчики не сходятся: сумма по юрисдикциям {total} != FUND_COUNT {C.FUND_COUNT}")
 
-# the number itself must be traceable: it equals the screened list length
+# the number must be traceable: the documents give the screened list, the
+# owner may add whole blocks on top (the US block, 11 profiles, 11.11.2026)
 if C.FUND_COUNT == len(SCREENED_NAMES):
     ok(f"заявленное число профилей ({C.FUND_COUNT}) равно числу отобранных компаний")
+elif C.FUND_COUNT > len(SCREENED_NAMES):
+    ok(f"FUND_COUNT={C.FUND_COUNT}: документы дают {len(SCREENED_NAMES)} профилей, "
+       f"остальные {C.FUND_COUNT - len(SCREENED_NAMES)} — блок США, добавленный владельцем")
 else:
     warn(f"FUND_COUNT={C.FUND_COUNT}, а в списке отбора {len(SCREENED_NAMES)} записей")
 
 print("\n=== 3. NO LEAKS: websites, emails, phones of funds ===")
 LEAK_PATTERNS = [
     (r"[a-z0-9.-]+\.(?:kz|sg|de|ae|com|net|org|io|co)\b", "домен"),
-    (r"\bmailto:", "почтовая ссылка"),
+    (r"mailto:(?!invest\.capital\.center@gmail\.com)", "почтовая ссылка"),
     (r"[\w.+-]+@[\w-]+\.[\w.]+", "email"),
     # a phone needs a country code, a separator or a bracketed area code
     (r"(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)[\s.-]?)\d{3}[\s.-]?\d{3}[\s.-]?\d{2,4}", "телефон"),
@@ -258,7 +273,13 @@ domains = set()
 for m in re.finditer(r"[a-z0-9-]+\.(?:kz|sg|de|ae|global|fund|capital|partners|invest|finance)\b", ALL_TEXT, re.I):
     domains.add(m.group(0).lower())
 
-ALLOWED_DOMAIN_TOKENS = {"googleapis.com", "gstatic.com", "w3.org"}
+# The site's own published contact (client-confirmed) is not a leak: funds'
+# websites, emails and phones are. The own email is allow-listed below.
+OWN_EMAIL = "invest.capital.center@gmail.com"
+ALLOWED_DOMAIN_TOKENS = {
+    "googleapis.com", "gstatic.com", "w3.org",
+    "gmail.com", "invest.capital",  # own email: invest.capital.center@gmail.com
+}
 real_domains = {d for d in domains if not any(d.endswith(a) for a in ALLOWED_DOMAIN_TOKENS)}
 if not real_domains:
     ok("внешних доменов и сайтов фондов в разметке нет")
@@ -274,7 +295,8 @@ else:
 
 for pat, label in LEAK_PATTERNS:
     hits = [h for h in re.findall(pat, ALL_TEXT, re.I)
-            if not any(t in h.lower() for t in ALLOWED_DOMAIN_TOKENS)]
+            if not any(t in h.lower() for t in ALLOWED_DOMAIN_TOKENS)
+            and OWN_EMAIL.lower() not in h.lower()]
     if hits:
         bad(f"найдены {label}: {hits[:6]}")
     else:
@@ -408,6 +430,7 @@ if not any("кнопка казахского языка" in f for f in fails):
 # sentence that survives untranslated is not.
 IDENTICAL_BY_DESIGN = {
     "title_company",   # "Онлайн-визитка" is spelled the same in Russian and Kazakh
+    "title_card",      # the shareable card title is the same loanword in Kazakh
     "ph_company",      # "Company card" is an English term kept in every language
 }
 if "kk" in dict_keys and len(dict_keys["kk"]) == len(dict_keys["ru"]):

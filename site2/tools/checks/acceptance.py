@@ -42,25 +42,22 @@ check("размер финансирования: от 5 млн $/€ и выш�
 check("валюты тикера: доллар и евро с минимальной суммой",
       "$5 000 000+" in ALL and "€5 000 000+" in ALL and "€ 35 000 000" not in ALL)
 
-# ---------------------------------------------------------------- 2. восемь карточек
-head("2. По 8 карточек в пуле и в оговорках (с пустыми местами)")
+# ---------------------------------------------------------------- 2. сетки без пустых слотов
+head("2. Пул и оговорки: фактическое число карточек, без пустых слотов")
 funds = pages["funds.html"]
-index = pages["index.html"]
+mech = pages["mechanics.html"]
 ftype = re.findall(r'<article class="ftype[^"]*"', funds)
 ftype_empty = re.findall(r'<article class="ftype ftype--empty', funds)
-ccard = re.findall(r'<article class="ccard[^"]*"', index)
-ccard_empty = re.findall(r'<article class="ccard ccard--empty', index)
-check("в пуле (типы фондов) ровно 8 позиций", len(ftype) == 8, f"{len(ftype)} позиций, из них пустых {len(ftype_empty)}")
-check("в пуле 2 незаполненных слота", len(ftype_empty) == 2)
-check("в оговорках ровно 8 позиций", len(ccard) == 8, f"{len(ccard)} позиций, из них пустых {len(ccard_empty)}")
-check("в оговорках 2 незаполненных слота", len(ccard_empty) == 2)
-check("слоты размечены знаком «+» и подписью на всех трёх языках",
-      ALL.count("slot__mark") == 4
-      and TEXT_MARK.count("свободная позиция") == 4
-      and ALL.count("open slot") == 4
-      and ALL.count("бос орын") == 4,
-      f"{ALL.count('slot__mark')} слота: 2 в пуле + 2 в оговорках")
-check("размер сетки задан константой", C.FUND_TYPE_SLOTS == 8 and C.COMPLIANCE_SLOTS == 8)
+ccard = re.findall(r'<article class="ccard[^"]*"', mech)
+ccard_empty = re.findall(r'<article class="ccard ccard--empty', mech)
+check("в пуле (типы фондов) 6 позиций, пустых нет",
+      len(ftype) == 6 and len(ftype_empty) == 0, f"{len(ftype)} позиций, пустых {len(ftype_empty)}")
+check("в оговорках 6 карточек, пустых нет",
+      len(ccard) == 6 and len(ccard_empty) == 0, f"{len(ccard)} карточек, пустых {len(ccard_empty)}")
+check("нигде нет пустых слотов «свободная позиция»",
+      ALL.count("свободная позиция") == 0 and ALL.count("open slot") == 0
+      and ALL.count("бос орын") == 0 and ALL.count("slot__mark") == 0)
+check("размер сетки задан константой", C.FUND_TYPE_SLOTS == 6 and C.COMPLIANCE_SLOTS == 6)
 
 # ---------------------------------------------------------------- 3. дата убрана с визитки
 head("3. «Июнь / декабрь 2026» убрана из визитки")
@@ -84,7 +81,7 @@ for o in C.OFFICES:
     # in the raw markup, not in the stripped visible text
     check(f"адрес ({o['city_ru']}) есть и на казахском", o["addr_kk"] in company)
 check("в разделе реквизитов есть строка «Офисы»", "Офисы" in company and "Кеңселер" in company)
-check("в блоке карточки контактов — только заглушки", company.count("[●]") >= 3)
+check("в карточке компании нет заглушек", company.count("[●]") == 0)
 
 # ---------------------------------------------------------------- 5. казахский
 head("5. Казахский язык")
@@ -121,7 +118,7 @@ check("i18n.js знает три языка", "LANGS = [\"ru\", \"en\", \"kk\"]"
 check("url-параметр принимает kz и kk", "lang=(ru|en|kk|kz)" in (DIST / "assets" / "i18n.js").read_text(encoding="utf-8"))
 check("словарь собран в assets/i18n-dict.js", "kk" in (DIST / "assets" / "i18n-dict.js").read_text(encoding="utf-8"))
 check("навигация переведена на три языка",
-      all(k in I18N["kk"] for k in ("nav_index", "nav_process", "nav_funds", "nav_company", "nav_documents")))
+      all(k in I18N["kk"] for k in ("nav_mechanics", "nav_process", "nav_funds", "nav_company", "nav_documents")))
 check("страница переключает <title> и description",
       all('data-i18n-title=' in doc and 'data-i18n-desc=' in doc for doc in pages.values()))
 check("кнопка казахского языка читается «KZ»",
@@ -140,7 +137,7 @@ check("контрастные токены усилены", "oklch(0.63 0.016 25
 check("есть абсолютный base_url", C.BRAND["base_url"] == "https://cresaris.group")
 check("сгенерированы sitemap.xml и robots.txt", (DIST / "sitemap.xml").exists() and (DIST / "robots.txt").exists())
 check("robots.txt указывает на sitemap", "cresaris.group/sitemap.xml" in (DIST / "robots.txt").read_text(encoding="utf-8"))
-check("preload шрифтов на месте", 'rel="preload" as="font"' in index)
+check("preload шрифтов на месте", 'rel="preload" as="font"' in mech)
 check("reveal-анимация не трогает transform", "transform" not in re.search(r"\.reveal\s*\{[^}]*\}", css).group(0))
 check("визитка: даты нет, адреса в отдельном разделе", "Июнь" not in card_html)
 
@@ -196,10 +193,36 @@ check("российские проекты в рамках международ�
       "в рамках международного права и международных соглашений" in ALL_TEXT)
 check("Китай добавлен в юрисдикции пула (ru/en/kk)",
       "Китай" in funds and "China" in funds and "Қытай" in funds)
-check("счётчик юрисдикций обновился до 7",
-      "7 юрисдикций" in pages["documents.html"])
-check("легенда источников: добавлено C (правка клиента)",
-      "C — правка клиента" in ALL_TEXT and "src--client" in ALL)
+check("США добавлены в юрисдикции пула (ru/en/kk)",
+      "Соединённые Штаты" in funds and "United States" in funds and "АҚШ" in funds)
+check("в documents счётчики пула: 83 профиля и 8 юрисдикций",
+      "83 профиля" in pages["documents.html"] and "8 юрисдикций" in pages["documents.html"])
+check("легенда источников: C — подтверждено клиентом",
+      "C — подтверждено клиентом" in ALL_TEXT and "src--client" in ALL)
+
+# ---------------------------------------------------------------- 9. визитка — вход
+head("9. Онлайн-визитка как основной вход")
+cardpage = pages["index.html"]
+check("в корне (index.html) собрана переворачивающаяся визитка",
+      "card__face--back" in cardpage and "data-card-toggle" in cardpage)
+check("с визитки есть кнопка на полный сайт", 'href="mechanics.html"' in cardpage)
+check("полный сайт живёт на mechanics.html", "terms__row" in mech)
+check("на визитке нет заглушек и нет навигации полного сайта",
+      cardpage.count("[●]") == 0 and 'class="nav"' not in cardpage)
+check("контакты на визитке кликабельны", "mailto:invest.capital.center@gmail.com" in cardpage)
+
+# ---------------------------------------------------------------- 10. чистка служебных формулировок
+head("10. Нет служебных формулировок и заглушек")
+check("нет упоминаний правок клиента (все языки)",
+      "правка клиента" not in ALL and "Client revision" not in ALL
+      and "23.10.2026" not in ALL and "23 қазандағы" not in ALL)
+check("нет суммы-заглушки EUR 0000", "EUR 0000" not in ALL)
+check("нет номера-заглушки LA 00000/000000", "LA 00000" not in ALL)
+check("период дорожной карты обновлён (RU в разметке, EN/KK в словаре)",
+      "с июня 2026 по май 2027" in pages["process.html"]
+      and "с июня 2026 по май 2027" in pages["documents.html"]
+      and "June 2026 to May 2027" in I18N["en"]["ph_process"]
+      and "маусымнан" in I18N["kk"]["ph_process"])
 
 # ---------------------------------------------------------------- итог
 failed = [r for r in results if not r[0]]

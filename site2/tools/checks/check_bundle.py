@@ -18,7 +18,7 @@ SITE = pathlib.Path(__file__).resolve().parents[2] / "deploy" / "site"
 PORT = 8812
 BASE = f"http://127.0.0.1:{PORT}"
 
-PAGES = ["index", "process", "funds", "company", "documents"]
+PAGES = ["index", "mechanics", "process", "funds", "company", "documents"]
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

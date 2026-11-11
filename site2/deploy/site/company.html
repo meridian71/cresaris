@@ -35,8 +35,7 @@
 <link rel="stylesheet" href="assets/app.css">
 <script src="assets/i18n-dict.js" defer></script>
 <script src="assets/i18n.js" defer></script>
-</head>
-<body>
+</head><body>
 <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
 <div class="grain" aria-hidden="true"></div>
 <header class="masthead">
@@ -55,7 +54,7 @@
       </span>
     </a>
     <nav class="nav" aria-label="Основная навигация" data-i18n-aria="nav_aria">
-      <a href="index.html" data-nav="index" data-i18n="nav_index">Механика</a>
+      <a href="mechanics.html" data-nav="mechanics" data-i18n="nav_mechanics">Механика</a>
       <a href="process.html" data-nav="process" data-i18n="nav_process">Процесс</a>
       <a href="funds.html" data-nav="funds" data-i18n="nav_funds">Фонды</a>
       <a href="company.html" data-nav="company" data-i18n="nav_company">Визитка</a>
@@ -76,7 +75,7 @@
   <section class="pagehead pagehead--card">
     <p class="pagehead__eyebrow mono" data-i18n="ph_company">Company card · Лондон · Астана</p>
     <h1 class="pagehead__h" data-ru="Онлайн-визитка" data-en="Online company card" data-kk="Онлайн-визитка">Онлайн-визитка</h1>
-    <p class="pagehead__lead" data-i18n="ph_company_lead">Постоянный адрес компании: реквизиты, роль в структуре, лицензии, контакты и то, что должно быть видно контрагенту до первого письма. Поля, отмеченные как заполнители, намеренно оставлены незаполненными до подтверждения регистрационных данных.</p>
+    <p class="pagehead__lead" data-i18n="ph_company_lead">Постоянный адрес компании: реквизиты, роль в структуре, лицензии, контакты и то, что должно быть видно контрагенту до первого письма.</p>
   </section>
 
   <section class="section">
@@ -92,9 +91,8 @@
             <p class="card__cities mono" data-ru="Лондон · Астана" data-en="London · Astana" data-kk="Лондон · Астана"></p>
           </div>
           <div class="card__contacts mono">
-            <span><b>E</b> [●]</span>
-            <span><b>T</b> [●]</span>
-            <span><b>W</b> [●]</span>
+            <span><b>E</b> <a href="mailto:invest.capital.center@gmail.com">invest.capital.center@gmail.com</a></span>
+            <span><b>W</b> cresaris.group</span>
           </div>
         </div>
         <div class="card__face card__face--back">
@@ -103,9 +101,8 @@
             <span class="mono" data-ru="AIFC · City of London" data-en="AIFC · City of London" data-kk="AIFC · Лондон Сити">AIFC · City of London</span>
           </div>
           <dl class="card__kv">
-            <div><dt class="mono">E</dt><dd>[●]</dd></div>
-            <div><dt class="mono">T</dt><dd>[●]</dd></div>
-            <div><dt class="mono">L</dt><dd>[●]</dd></div>
+            <div><dt class="mono">E</dt><dd><a href="mailto:invest.capital.center@gmail.com">invest.capital.center@gmail.com</a></dd></div>
+            <div><dt class="mono">L</dt><dd><span data-ru="по запросу" data-en="on request" data-kk="сұрау бойынша">по запросу</span></dd></div>
           </dl>
           <div class="card__bottom mono">
             <span data-ru="Редакция: 22 октября 2026" data-en="Revision: 22 October 2026" data-kk="Редакциясы: 2026 жылғы 22 қазан">Редакция: 22 октября 2026</span>
@@ -114,7 +111,7 @@
       </div>
       <div class="cardwrap__bar">
         <button type="button" class="card__toggle" data-card-toggle aria-pressed="false" data-ru="Показать оборот" data-en="Show reverse" data-kk="Артқы жағын көрсету">Показать оборот</button>
-        <p class="cardwrap__note" data-i18n="card_flip_note">Карточка переворачивается по наведению. Обе стороны содержат только подтверждённые сведения; незаполненные поля отмечены как заполнители.</p>
+        <p class="cardwrap__note" data-i18n="card_flip_note">Карточка переворачивается по наведению. Обе стороны содержат только подтверждённые сведения.</p>
       </div>
     </div>
   </section>
@@ -136,7 +133,7 @@
         <p class="office__code mono">LON</p>
         <h3 class="office__city"><span data-ru="Лондон" data-en="London" data-kk="Лондон">Лондон</span></h3>
         <p class="office__country"><span data-ru="Великобритания" data-en="United Kingdom" data-kk="Ұлы Британия">Великобритания</span></p>
-        <address class="office__addr"><span data-ru="35 New Broad Street, London EC2M 1NH, United Kingdom" data-en="35 New Broad Street, London EC2M 1NH, United Kingdom" data-kk="35 New Broad Street, London EC2M 1NH, Ұлы Британия">35 New Broad Street, London EC2M 1NH, United Kingdom</span></address>
+        <address class="office__addr"><span data-ru="33 New Broad Street, London EC2M 1NH, United Kingdom" data-en="33 New Broad Street, London EC2M 1NH, United Kingdom" data-kk="33 New Broad Street, London EC2M 1NH, Ұлы Британия">33 New Broad Street, London EC2M 1NH, United Kingdom</span></address>
       </article>
     </div>
   </section>
@@ -149,19 +146,19 @@
     <dl class="kvs">
       <div class="kv reveal">
         <dt class="kv__k mono"><span data-ru="Юридическое лицо" data-en="Legal entity" data-kk="Заңды тұлға">Юридическое лицо</span></dt>
-        <dd class="kv__v"><span data-ru="[●]" data-en="[●]" data-kk="[●]">[●]</span></dd>
+        <dd class="kv__v"><span data-ru="Cresaris Group" data-en="Cresaris Group" data-kk="Cresaris Group">Cresaris Group</span></dd>
       </div>
       <div class="kv reveal">
         <dt class="kv__k mono"><span data-ru="Организационно-правовая форма" data-en="Legal form" data-kk="Ұйымдық-құқықтық нұсқа">Организационно-правовая форма</span></dt>
-        <dd class="kv__v"><span data-ru="[●]" data-en="[●]" data-kk="[●]">[●]</span></dd>
-      </div>
-      <div class="kv reveal">
-        <dt class="kv__k mono"><span data-ru="Регистрационный номер" data-en="Registration number" data-kk="Тіркеу нөмірі">Регистрационный номер</span></dt>
-        <dd class="kv__v"><span data-ru="[●]" data-en="[●]" data-kk="[●]">[●]</span></dd>
+        <dd class="kv__v"><span data-ru="AIFC-компания" data-en="AIFC company" data-kk="AIFC компаниясы">AIFC-компания</span></dd>
       </div>
       <div class="kv reveal">
         <dt class="kv__k mono"><span data-ru="Юрисдикция" data-en="Jurisdiction" data-kk="Юрисдикция">Юрисдикция</span></dt>
         <dd class="kv__v"><span data-ru="Англия и Уэльс / Республика Казахстан" data-en="England and Wales / Republic of Kazakhstan" data-kk="Англия және Уэльс / Қазақстан Республикасы">Англия и Уэльс / Республика Казахстан</span></dd>
+      </div>
+      <div class="kv reveal">
+        <dt class="kv__k mono"><span data-ru="Адрес" data-en="Address" data-kk="Мекенжай">Адрес</span></dt>
+        <dd class="kv__v"><span data-ru="Республика Казахстан, г. Астана, пр. Мәңгілік Ел, д. 55/18, блок C3.3, 1 этаж" data-en="55/18 Məngilik El Ave, block C3.3, 1st floor, Astana, Republic of Kazakhstan" data-kk="Қазақстан Республикасы, Астана қ., Мәңгілік Ел даңғылы, 55/18 үй, C3.3 блогы, 1 қабат">Республика Казахстан, г. Астана, пр. Мәңгілік Ел, д. 55/18, блок C3.3, 1 этаж</span></dd>
       </div>
       <div class="kv reveal">
         <dt class="kv__k mono"><span data-ru="Офисы" data-en="Offices" data-kk="Кеңселер">Офисы</span></dt>
@@ -169,31 +166,27 @@
       </div>
       <div class="kv reveal">
         <dt class="kv__k mono"><span data-ru="Лицензии" data-en="Licences" data-kk="Лицензиялар">Лицензии</span></dt>
-        <dd class="kv__v"><span data-ru="[●]" data-en="[●]" data-kk="[●]">[●]</span></dd>
+        <dd class="kv__v"><span data-ru="по запросу" data-en="on request" data-kk="сұрау бойынша">по запросу</span></dd>
       </div>
       <div class="kv reveal">
         <dt class="kv__k mono"><span data-ru="Роль в сделке" data-en="Role in the transaction" data-kk="Мәміледегі рөлі">Роль в сделке</span></dt>
         <dd class="kv__v"><span data-ru="Организатор и сопровождающий структуры финансирования. Компания не является публичным коммерческим банком и не принимает средства населения." data-en="Originator and transaction agent. The company is not a public commercial bank and does not accept retail deposits." data-kk="Қаржыландыру құрылымының ұйымдастырушысы және жүргізушісі. Компания ашық коммерциялық банк болып табылмайды және халық қаражатын қабылдамайды.">Организатор и сопровождающий структуры финансирования. Компания не является публичным коммерческим банком и не принимает средства населения.</span></dd>
       </div>
       <div class="kv reveal">
-        <dt class="kv__k mono"><span data-ru="Почта" data-en="Email" data-kk="Электрондық пошта">Почта</span></dt>
-        <dd class="kv__v"><span data-ru="[●]" data-en="[●]" data-kk="[●]">[●]</span></dd>
-      </div>
-      <div class="kv reveal">
-        <dt class="kv__k mono"><span data-ru="Телефон" data-en="Phone" data-kk="Телефон">Телефон</span></dt>
-        <dd class="kv__v"><span data-ru="[●]" data-en="[●]" data-kk="[●]">[●]</span></dd>
-      </div>
-      <div class="kv reveal">
         <dt class="kv__k mono"><span data-ru="Сайт" data-en="Website" data-kk="Веб-сайт">Сайт</span></dt>
-        <dd class="kv__v"><span data-ru="[●]" data-en="[●]" data-kk="[●]">[●]</span></dd>
+        <dd class="kv__v"><span data-ru="cresaris.group" data-en="cresaris.group" data-kk="cresaris.group">cresaris.group</span></dd>
       </div>
       <div class="kv reveal">
         <dt class="kv__k mono"><span data-ru="Часы работы" data-en="Hours" data-kk="Жұмыс уақыты">Часы работы</span></dt>
-        <dd class="kv__v"><span data-ru="Пн–Пт, 10:00–19:00 (GMT+1) · по предварительной записи" data-en="Mon–Fri, 10:00–19:00 (GMT+1) · by appointment" data-kk="Дс–Ср, 10:00–19:00 (GMT+1) · алдын ала жазылумен">Пн–Пт, 10:00–19:00 (GMT+1) · по предварительной записи</span></dd>
+        <dd class="kv__v"><span data-ru="Пн–Пт, 10:00–19:00 (GMT+5) · по предварительной записи" data-en="Mon–Fri, 10:00–19:00 (GMT+5) · by appointment" data-kk="Дс–Жм, 10:00–19:00 (GMT+5) · алдын ала жазылумен">Пн–Пт, 10:00–19:00 (GMT+5) · по предварительной записи</span></dd>
       </div>
       <div class="kv reveal">
         <dt class="kv__k mono"><span data-ru="Языки" data-en="Languages" data-kk="Тілдер">Языки</span></dt>
         <dd class="kv__v"><span data-ru="Русский, английский" data-en="Russian, English" data-kk="Орысша, ағылшынша, қазақша">Русский, английский</span></dd>
+      </div>
+      <div class="kv reveal">
+        <dt class="kv__k mono"><span data-ru="Почта" data-en="Email" data-kk="Электрондық пошта">Почта</span></dt>
+        <dd class="kv__v"><a href="mailto:invest.capital.center@gmail.com">invest.capital.center@gmail.com</a></dd>
       </div>
     </dl>
   </section>
@@ -205,8 +198,8 @@
     </div>
     <div class="notes">
       <article class="note reveal">
-        <h3 class="note__t" data-ru="Заполнители — намеренно" data-en="Placeholders — deliberately" data-kk="Толтырылмаған өрістер — әдейі"></h3>
-        <p class="note__b" data-ru="Юридическое лицо, регистрационный номер, адрес, лицензии и контакты не публикуются, пока не подтверждены документально. Пустое поле честнее неверного реквизита." data-en="The legal entity, registration number, address, licences and contacts are not published until confirmed by documents. An empty field is more honest than a wrong detail." data-kk="Заңды тұлға, тіркеу нөмірі, мекенжай, лицензиялар және байланыс құжатпен расталғанша жарияланбайды. Бос өріс қате деректерден шынайы."></p>
+        <h3 class="note__t" data-ru="Реквизиты — по данным клиента" data-en="Details — as provided by the client" data-kk="Деректер — клиенттің мәліметтері бойынша">Реквизиты — по данным клиента</h3>
+        <p class="note__b" data-ru="Реквизиты и контакты приведены по данным клиента. Регистрационный номер не публикуется; лицензионный статус — по запросу." data-en="The details and contacts are given as provided by the client. The registration number is not published; the licence status is available on request." data-kk="Деректер мен байланыс клиенттің мәліметтері бойынша келтірілген. Тіркеу нөмірі жарияланбайды; лицензиялық мәртебе — сұрау бойынша."></p>
       </article>
       <article class="note reveal">
         <h3 class="note__t" data-ru="Роль раскрыта прямо" data-en="The role is stated plainly" data-kk="Рөль ашық айтылған"></h3>
@@ -229,7 +222,6 @@
     <div class="foot__col">
       <h2 class="foot__h" data-i18n="foot_office">Офис</h2>
       <p class="mono foot__mono" data-i18n="cities">Лондон · Астана</p>
-      <p class="mono foot__mono">[●] · [●]</p>
     </div>
     <div class="foot__col">
       <h2 class="foot__h" data-i18n="foot_docs">Документы</h2>
