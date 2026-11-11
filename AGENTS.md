@@ -48,7 +48,8 @@ visitka/
 └── site2/
     ├── tools/           (build.py, content.py, i18n_strings.py, validate.py, checks/, package.py, fetch_fonts.py)
     ├── dist/            (index — визитка/вход, mechanics, process, funds, company, documents + assets/)
-    └── deploy/          (site/ + cresaris-site.zip + manifest.txt)
+    ├── deploy/          (плоские файлы сайта + manifest.txt — заливается на хостинг целиком)
+    └── package/         (cresaris-site.zip, nginx/, DEPLOY.md, мастер .htaccess)
 ```
 
 ## Деплой
@@ -56,7 +57,7 @@ visitka/
 В каждой папке сайта есть папка `deploy/` с готовой к выгрузке копией:
 
 - `site1/deploy/` — `index.html` (визитка), `full.html`, `privacy.html`, `terms.html`, `assets/`, `manifest.txt` (sha256). `_internal/` в выгрузку не входит.
-- `site2/deploy/` — создаётся автоматически `tools/build.py` (через `tools/package.py`): `deploy/site/`, `deploy/cresaris-site.zip`, `deploy/manifest.txt`.
+- `site2/deploy/` — создаётся автоматически `tools/build.py` (через `tools/package.py`): плоские файлы сайта (`index.html` в корне) + `manifest.txt`; папка заливается на хостинг целиком (GitHub Pages, Cloudflare Pages, shared-хостинг). Вспомогательное — в `site2/package/`: `cresaris-site.zip`, `nginx/cresaris.group.conf`, `DEPLOY.md`, мастер `.htaccess` (при сборке копируется в `deploy/`).
 
 Хостинг — по разделу «План на потом» (рекомендация: Cloudflare Pages). До привязки домена OG-мета используют заглушку `https://cresaris.group/...`.
 
@@ -123,7 +124,7 @@ QA site1. Playwright-скрипты лежат во временной папк�
 Не блокирует разработку; выполнить, когда будет решение владельца:
 
 1. **Домен** — купить (например, `cresaris.group`, ~$10–15/год). До покупки сайт показывает `cresaris.group` как заглушку: в `og:url`, `og:image`, canonical, sitemap и в поле «Сайт» карточки. После покупки: привязать к хостингу и заменить заглушки на фактический адрес.
-2. **Хостинг** — выбрать и задеплоить оба сайта (папки `site1/deploy/` и `site2/deploy/site/` готовы, сборки не требуют). Пошаговая инструкция для Cloudflare Pages: `CLOUDFLARE_PAGES.md` в корне.
+2. **Хостинг** — выбрать и задеплоить оба сайта (папки `site1/deploy/` и `site2/deploy/` готовы, сборки не требуют, `index.html` в корне каждой). Пошаговая инструкция для Cloudflare Pages: `CLOUDFLARE_PAGES.md` в корне.
    - **Cloudflare Pages** (рекомендация): бесплатно навсегда, без публичного репозитория (Direct Upload / `wrangler pages deploy`), коммерческое использование разрешено, трафик не лимитирован, свой домен + TLS бесплатно;
    - **GitHub Pages**: бесплатно, но требует публичный репозиторий и формально ограничивает коммерческие сайты (см. docs.github.com/en/pages — «not intended... to run your online business»);
    - альтернативы про запас: GitLab Pages, Render (статика, 100 ГБ/мес). Netlify и Vercel на free-планах не подходят (кредиты/некоммерческое).

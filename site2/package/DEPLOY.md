@@ -1,26 +1,32 @@
 # CRESARIS GROUP — деплой
 
-Готовый к публикации бандл. Собран из `site/dist` автоматически при каждой
-сборке (`python tools/build.py`), поэтому содержимое `site/` всегда совпадает
-с тем, что собирается — руками здесь ничего править не нужно.
+Папка `deploy/` — готовый к публикации сайт целиком: `index.html` лежит в
+корне, папка заливается на хостинг как есть. Собирается из `dist/`
+автоматически при каждой сборке (`python tools/build.py`), поэтому её
+содержимое всегда совпадает с тем, что собирается, — руками здесь ничего
+править не нужно. Вспомогательные файлы (архив, nginx-конфиг, этот файл,
+мастер `.htaccess`) лежат рядом, в `package/`.
 
 ## Что внутри
 
 ```
-deploy/
-├── site/                    корень сайта — ЭТО загружается на сервер
-│   ├── index.html  process.html  funds.html  company.html  documents.html
-│   ├── robots.txt  sitemap.xml  .htaccess
-│   └── assets/
-│       ├── app.css  fonts.css  i18n.js  i18n-dict.js  favicon.svg
-│       └── fonts/*.woff2                32 файла, 636 KiB
-├── cresaris-site.zip        тот же сайт архивом (для shared-хостингов)
-├── manifest.txt             размер и SHA-256 каждого файла
+deploy/                  ← ЭТА папка загружается на сервер целиком
+├── index.html (визитка)  mechanics.html  process.html
+├── funds.html  company.html  documents.html
+├── robots.txt  sitemap.xml  .htaccess
+├── manifest.txt          размер и SHA-256 каждого файла
+└── assets/
+    ├── app.css  fonts.css  i18n.js  i18n-dict.js  favicon.svg
+    └── fonts/*.woff2                32 файла, 636 KiB
+
+package/                 вспомогательное, на сервер не грузится
+├── cresaris-site.zip    тот же сайт архивом (для shared-хостингов)
 ├── nginx/cresaris.group.conf  конфиг серверного блока
-└── .htaccess                исходник site/.htaccess
+├── DEPLOY.md            этот файл
+└── .htaccess            мастер: копируется в deploy/ при каждой сборке
 ```
 
-Итого: **45 файлов, 868 KiB.** Внешних зависимостей нет — шрифты, скрипты и
+Итого: **48 файлов, ~1,2 MiB.** Внешних зависимостей нет — шрифты, скрипты и
 стили свои, CDN не используется.
 
 ## Три языка — один документ
@@ -47,7 +53,7 @@ deploy/
 ```bash
 # 1. развернуть корень сайта
 sudo mkdir -p /var/www/cresaris.group
-sudo rsync -av --delete site/ /var/www/cresaris.group/
+sudo rsync -av --delete --exclude=manifest.txt ../deploy/ /var/www/cresaris.group/
 
 # 2. конфиг
 sudo cp nginx/cresaris.group.conf /etc/nginx/sites-available/cresaris.group
@@ -63,10 +69,10 @@ sudo certbot --nginx -d cresaris.group -d www.cresaris.group
 
 ## Вариант 2 — Apache / shared-хостинг
 
-Скопируйте **содержимое** `site/` в публичную директорию хостинга — вместе
-с `.htaccess`, он уже лежит внутри. Либо залейте `cresaris-site.zip` через
-панель хостинга и распакуйте в корень сайта: архив собран из `site/`,
-`.htaccess` в нём тоже есть.
+Загрузите папку `deploy/` целиком в публичную директорию хостинга —
+`.htaccess` уже лежит внутри, рядом с `index.html`. Либо залейте
+`package/cresaris-site.zip` через панель хостинга и распакуйте в корень
+сайта: архив собран из тех же файлов, `.htaccess` в нём тоже есть.
 
 `.htaccess` закрывает то же, что и nginx-конфиг: gzip, кеширование,
 заголовки безопасности, правильный MIME для woff2. Если хостинг не даёт
@@ -75,9 +81,9 @@ sudo certbot --nginx -d cresaris.group -d www.cresaris.group
 
 ## Вариант 3 — любой статический хостинг
 
-Достаточно загрузить содержимое `site/`. Обслуживание HTTPS и заголовков —
-на стороне хостинга (Netlify, Vercel, Cloudflare Pages, GitHub Pages — все
-подойдут, каталог публикации — `site`).
+Достаточно загрузить папку `deploy/` целиком: `index.html` уже в корне.
+Обслуживание HTTPS и заголовков — на стороне хостинга (Cloudflare Pages,
+GitHub Pages, Netlify — все подойдут, каталог публикации — `deploy/`).
 
 ## DNS
 
@@ -105,7 +111,8 @@ curl -s "https://cresaris.group/?lang=kz" | grep -c 'data-kk='
 curl -sI "https://cresaris.group/" | head -20
 
 # целостность бандла: сверьте с manifest.txt
-cd site && grep -E '^[0-9a-f]{64}  ' ../manifest.txt | sha256sum -c -
+cd ../deploy
+awk '{print $1"  "$3}' manifest.txt | sha256sum -c -
 ```
 
 И в браузере: переключатель языков в правом верхнем углу переключает
@@ -115,12 +122,12 @@ cd site && grep -E '^[0-9a-f]{64}  ' ../manifest.txt | sha256sum -c -
 ## Обновление сайта
 
 ```powershell
-cd C:\Users\Admin\Desktop\Работа\Docs_large\site
+cd C:\Projects\visitka\site2
 python tools\build.py      # пересобирает dist/ и заново собирает deploy/
 ```
 
-Скрипт сам перезапишет `deploy/site`, `deploy/cresaris-site.zip` и
-`deploy/manifest.txt`. Дальше — залить `deploy/site` на сервер (rsync с
+Скрипт сам перезапишет `deploy/` (включая `manifest.txt`) и
+`package/cresaris-site.zip`. Дальше — залить `deploy/` на сервер (rsync с
 `--delete`, либо перезалив архива) и перезагрузить nginx. Отдельного шага
 «собрать деплой» не существует: он всегда идёт в комплекте со сборкой.
 
@@ -132,4 +139,4 @@ python tools\build.py      # пересобирает dist/ и заново со
 - **Шрифтов, отличных от локальных** — CDN не используется, всё на месте.
 
 Заполненные реквизиты компании (`[●]` на визитке) правятся в
-`site/tools/content.py` → `COMPANY`, после чего `python tools/build.py`.
+`site2/tools/content.py` → `COMPANY`, после чего `python tools/build.py`.

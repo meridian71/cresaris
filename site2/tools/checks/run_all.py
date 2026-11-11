@@ -17,7 +17,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 STATIC = (
     ("validate", ROOT / "tools" / "validate.py", "собранный сайт: языки, цифры, ссылки"),
     ("acceptance", HERE / "acceptance.py", "требования треда к dist/"),
-    ("bundle", HERE / "check_bundle.py", "deploy/site по HTTP, сверка с dist/"),
+    ("bundle", HERE / "check_bundle.py", "deploy по HTTP, сверка с dist/"),
     ("configs", HERE / "check_configs.py", "nginx и .htaccess"),
 )
 BROWSER = (

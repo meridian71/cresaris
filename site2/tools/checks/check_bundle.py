@@ -14,7 +14,7 @@ import urllib.request
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-SITE = pathlib.Path(__file__).resolve().parents[2] / "deploy" / "site"
+DEPLOY = pathlib.Path(__file__).resolve().parents[2] / "deploy"
 PORT = 8812
 BASE = f"http://127.0.0.1:{PORT}"
 
@@ -23,7 +23,7 @@ PAGES = ["index", "mechanics", "process", "funds", "company", "documents"]
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
-        super().__init__(*a, directory=str(SITE), **kw)
+        super().__init__(*a, directory=str(DEPLOY), **kw)
 
     def log_message(self, *a):
         pass
@@ -81,7 +81,7 @@ def main():
             bad += 1
 
     # every font referenced from fonts.css must be present and non-empty
-    css = (SITE / "assets" / "fonts.css").read_text(encoding="utf-8")
+    css = (DEPLOY / "assets" / "fonts.css").read_text(encoding="utf-8")
     for ref in sorted(set(re.findall(r'url\(["\']?([^"\')]+)', css))):
         try:
             status, _, body = fetch("/assets/" + ref.lstrip("./"))
@@ -96,16 +96,16 @@ def main():
 
     # the bundle must be byte-identical to what the build produced
     import hashlib
-    dist = SITE.parent.parent / "dist"
+    dist = DEPLOY.parent / "dist"
     diff = []
-    for p in sorted(SITE.rglob("*")):
-        if not p.is_file() or p.name == ".htaccess":
+    for p in sorted(DEPLOY.rglob("*")):
+        if not p.is_file() or p.name in (".htaccess", "manifest.txt"):
             continue
-        src = dist / p.relative_to(SITE)
+        src = dist / p.relative_to(DEPLOY)
         if not src.exists():
-            diff.append(f"extra {p.relative_to(SITE)}")
+            diff.append(f"extra {p.relative_to(DEPLOY)}")
         elif hashlib.sha256(src.read_bytes()).digest() != hashlib.sha256(p.read_bytes()).digest():
-            diff.append(f"differs {p.relative_to(SITE)}")
+            diff.append(f"differs {p.relative_to(DEPLOY)}")
     for msg in diff:
         print("  FAIL drift:", msg)
         bad += 1

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Screenshots of the deployment bundle, for eyeballing the result.
 
-Serves deploy/site and writes PNGs to checks/out/shots/.
+Serves deploy and writes PNGs to checks/out/shots/.
 """
 import functools
 import http.server
@@ -14,7 +14,7 @@ import threading
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BUNDLE = ROOT / "deploy" / "site"
+BUNDLE = ROOT / "deploy"
 SHOTS = pathlib.Path(__file__).resolve().parent / "out" / "shots"
 PORT = 8815
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
@@ -33,7 +33,7 @@ TARGETS = (
 
 def main():
     if not BUNDLE.exists():
-        raise SystemExit("нет deploy/site — сначала python tools/build.py")
+        raise SystemExit("нет deploy — сначала python tools/build.py")
     SHOTS.mkdir(parents=True, exist_ok=True)
 
     class Handler(http.server.SimpleHTTPRequestHandler):

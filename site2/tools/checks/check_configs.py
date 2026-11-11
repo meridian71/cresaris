@@ -13,8 +13,9 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 DEPLOY = pathlib.Path(__file__).resolve().parents[2] / "deploy"
-NGINX = DEPLOY / "nginx" / "cresaris.group.conf"
-HTACCESS = DEPLOY / ".htaccess"
+PACKAGE = pathlib.Path(__file__).resolve().parents[2] / "package"
+NGINX = PACKAGE / "nginx" / "cresaris.group.conf"
+HTACCESS = PACKAGE / ".htaccess"
 
 ok = bad = 0
 
@@ -121,6 +122,11 @@ report("Cache-Control" in h, "htaccess: caching declared")
 report("includeSubDomains" not in h, "htaccess: HSTS does not cover subdomains")
 report("Content-Security-Policy" in h, "htaccess: CSP present")
 report(h.count("AddType") >= 2, "htaccess: mime types declared")
+
+# the copy shipped in deploy/ must be the master, not an older edit
+deployed = DEPLOY / ".htaccess"
+report(deployed.exists() and deployed.read_bytes() == HTACCESS.read_bytes(),
+       "deploy/.htaccess matches the master in package/")
 
 print(f"\nPASS {ok}   FAIL {bad}")
 raise SystemExit(1 if bad else 0)

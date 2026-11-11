@@ -18,7 +18,7 @@ import threading
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BUNDLE = ROOT / "deploy" / "site"
+BUNDLE = ROOT / "deploy"
 OUT = pathlib.Path(__file__).resolve().parent / "out"
 WORK = OUT / "probe-site"
 PORT = 8814
@@ -132,7 +132,7 @@ def check(label, cond, detail=""):
 
 def main():
     if not BUNDLE.exists():
-        raise SystemExit("нет deploy/site — сначала python tools/build.py")
+        raise SystemExit("нет deploy — сначала python tools/build.py")
     OUT.mkdir(parents=True, exist_ok=True)
     prepare()
     srv = serve()

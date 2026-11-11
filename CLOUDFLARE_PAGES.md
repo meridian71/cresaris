@@ -9,11 +9,11 @@
 
 | Проект | Папка для загрузки | Что в корне |
 |---|---|---|
-| `cresaris-group` (site2, основной сайт) | `site2/deploy/site/` | `index.html` (визитка), `mechanics.html`, `process.html`, `funds.html`, `company.html`, `documents.html`, `assets/`, `robots.txt`, `sitemap.xml` |
+| `cresaris-group` (site2, основной сайт) | `site2/deploy/` | `index.html` (визитка), `mechanics.html`, `process.html`, `funds.html`, `company.html`, `documents.html`, `assets/`, `robots.txt`, `sitemap.xml`, `manifest.txt` |
 | `cresaris-v1` (site1, рукописная версия) | `site1/deploy/` | `index.html` (визитка), `full.html`, `privacy.html`, `terms.html`, `assets/` |
 
 Важно: загружается папка целиком, чтобы `index.html` оказался в корне проекта,
-а не внутри подпапки. Файл `.htaccess` в `site2/deploy/site/` на Pages
+а не внутри подпапки. Файл `.htaccess` в `site2/deploy/` на Pages
 игнорируется (он для Apache) и не мешает: сжатие, HTTP/2 и HTTPS Pages делает сам.
 
 ## 1. Аккаунт
@@ -24,7 +24,7 @@
 ## 2. Способ A: загрузка через браузер (ничего устанавливать не нужно)
 
 1. **Upload assets** → ввести имя проекта (`cresaris-group`) → **Create project**.
-2. Перетащить папку `site2/deploy/site` → **Deploy site**. Через минуту сайт
+2. Перетащить папку `site2/deploy` → **Deploy site**. Через минуту сайт
    откроется на `https://cresaris-group.pages.dev/`.
 3. Тем же способом второй проект: имя `cresaris-v1`, папка `site1/deploy/`.
 
@@ -41,7 +41,7 @@ npm install -g wrangler
 wrangler login                # откроет браузер для входа
 
 wrangler pages project create cresaris-group --production-branch=main
-wrangler pages deploy "C:\Projects\visitka\site2\deploy\site" --project-name=cresaris-group --branch=main
+wrangler pages deploy "C:\Projects\visitka\site2\deploy" --project-name=cresaris-group --branch=main
 
 wrangler pages project create cresaris-v1 --production-branch=main
 wrangler pages deploy "C:\Projects\visitka\site1\deploy" --project-name=cresaris-v1 --branch=main
@@ -97,4 +97,4 @@ wrangler pages deploy "C:\Projects\visitka\site1\deploy" --project-name=cresaris
 3. site1: `/` (визитка) и `/full.html`; из terms/privacy «На главную» ведёт
    на визитку.
 4. Детальная проверка site2 (заголовки, целостность по manifest.txt) описана
-   в `site2/deploy/DEPLOY.md`, раздел «Проверка после публикации».
+   в `site2/package/DEPLOY.md`, раздел «Проверка после публикации».
