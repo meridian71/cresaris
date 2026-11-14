@@ -157,7 +157,8 @@ def head(page, compact=False):
         <span class="wordmark__sub mono" data-i18n="tagline">{esc(C.BRAND['tagline_ru'])}</span>
       </span>
     </a>
-    <nav class="nav" aria-label="Основная навигация" data-i18n-aria="nav_aria">
+    <button type="button" class="nav-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-nav" data-i18n="menu_open">Меню</button>
+    <nav class="nav" id="site-nav" aria-label="Основная навигация" data-i18n-aria="nav_aria">
       <a href="mechanics.html" data-nav="mechanics" data-i18n="nav_mechanics">Механика</a>
       <a href="process.html" data-nav="process" data-i18n="nav_process">Процесс</a>
       <a href="funds.html" data-nav="funds" data-i18n="nav_funds">Фонды</a>
@@ -217,7 +218,6 @@ def build_index():
           <th scope="row" class="terms__k"><span data-ru="{esc(t['ru'])}" data-en="{esc(t['en'])}" data-kk="{esc(t['kk'])}"></span></th>
           <td class="terms__v"><span class="terms__val" data-ru="{esc(t['val_ru'])}" data-en="{esc(t['val_en'])}" data-kk="{esc(t['val_kk'])}"></span></td>
           <td class="terms__note"><span data-ru="{esc(t['note_ru'])}" data-en="{esc(t['note_en'])}" data-kk="{esc(t['note_kk'])}"></span></td>
-          <td class="terms__src"><span class="src src--{t['src']}" title="{esc(t['src'])}">{t['src'][0].upper()}</span></td>
         </tr>""" for t in C.TERMS)
 
     steps = "\n".join(
@@ -297,21 +297,21 @@ def build_index():
       <h2 class="section__h" data-i18n="terms_h">Механика сделки</h2>
       <p class="section__sub" data-i18n="terms_sub">Параметры взяты из документов-оснований: проект инвестиционного соглашения и дорожной карты финансирования. Буква в букву, с указанием источника.</p>
     </div>
-    <table class="terms">
-      <caption class="visually-hidden" data-i18n="terms_caption">Ключевые условия финансирования</caption>
-      <thead>
-        <tr>
-          <th scope="col" data-i18n="col_param">Параметр</th>
-          <th scope="col" data-i18n="col_value">Значение</th>
-          <th scope="col" data-i18n="col_note">Комментарий</th>
-          <th scope="col" data-i18n="col_src">Ист.</th>
-        </tr>
-      </thead>
-      <tbody>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица условий" data-i18n-aria="terms_region">
+      <table class="terms">
+        <caption class="visually-hidden" data-i18n="terms_caption">Ключевые условия финансирования</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="col_param">Параметр</th>
+            <th scope="col" data-i18n="col_value">Значение</th>
+            <th scope="col" data-i18n="col_note">Комментарий</th>
+          </tr>
+        </thead>
+        <tbody>
 {terms_rows}
-      </tbody>
-    </table>
-    <p class="legend mono" data-i18n="legend">A — Unsecured Targeted Investment Agreement (проект). R — Road Map for Investment (стратегия финансирования). C — подтверждено клиентом.</p>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="section section--dark" id="pool">
@@ -364,7 +364,7 @@ def build_index():
       </div>
       <div class="cta__actions">
         <a class="btn btn--solid btn--lg" href="company.html"><span data-ru="Контакты и реквизиты" data-en="Contacts and details" data-kk="Байланыс және деректер"></span></a>
-        <a class="btn btn--ghost btn--lg" href="documents.html"><span data-ru="Документы-основания" data-en="Source documents" data-kk="Негізгі құжаттар"></span></a>
+        <a class="btn btn--ghost btn--lg" href="documents.html"><span data-ru="Документы" data-en="Documents" data-kk="Құжаттар"></span></a>
       </div>
     </div>
   </section>
@@ -707,9 +707,8 @@ CARD_TAIL = """
 
 def build_documents():
     def doc_card(title_ru, title_en, title_kk, meta_ru, meta_en, meta_kk,
-                 body_ru, body_en, body_kk, tag_ru, tag_en, tag_kk):
+                 body_ru, body_en, body_kk):
         return f"""      <article class="doc reveal">
-        <p class="doc__tag mono"><span data-ru="{esc(tag_ru)}" data-en="{esc(tag_en)}" data-kk="{esc(tag_kk)}"></span></p>
         <h3 class="doc__t"><span data-ru="{esc(title_ru)}" data-en="{esc(title_en)}" data-kk="{esc(title_kk)}"></span></h3>
         <p class="doc__meta mono" data-ru="{esc(meta_ru)}" data-en="{esc(meta_en)}" data-kk="{esc(meta_kk)}">{esc(meta_ru)}</p>
         <p class="doc__b"><span data-ru="{esc(body_ru)}" data-en="{esc(body_en)}" data-kk="{esc(body_kk)}"></span></p>
@@ -724,8 +723,7 @@ def build_documents():
             "Unsecured Targeted Investment Agreement · 20 бөлім + 3 қосымша",
             "Полный проект: стороны, рециталы, определения, транши, проценты, дефолт, комплаенс, применимое право, приложения. Именно из него взяты все параметры в разделе «Механика сделки».",
             "The full draft: parties, recitals, definitions, tranches, interest, default, compliance, governing law and schedules. Every parameter in the 'Deal mechanics' section is taken from it.",
-            "Толық жоба: тараптар, преамбула, анықтамалар, транштар, пайыз, дефолт, комплайенс, қолданылатын құқық, қосымшалар. «Мәміле механикасы» бөліміндегі барлық параметрлер нақ осыдан алынған.",
-            "основание 01", "source 01", "негіз 01"),
+            "Толық жоба: тараптар, преамбула, анықтамалар, транштар, пайыз, дефолт, комплайенс, қолданылатын құқық, қосымшалар. «Мәміле механикасы» бөліміндегі барлық параметрлер нақ осыдан алынған."),
         doc_card(
             "Дорожная карта финансирования", "Financing road map",
             "Қаржыландыру жол картасы",
@@ -734,8 +732,7 @@ def build_documents():
             "Road Map for Investment · 2026 жылғы маусымнан 2027 жылғы мамырға дейін · 10 тармақ",
             "Стратегия финансирования проектов от $5 млн / €5 млн и выше: порядок действий, индивидуальный аванс, срок первого транша, ставка, отдельный рабочий план для российских проектов. Финансирование, в том числе российских проектов, предлагается в рамках международного права и международных соглашений в сфере экономики и инвестиций.",
             "The financing strategy for projects from $5m / €5m and above: sequence of steps, an advance set individually per project, first-tranche timing, rate, and the separate work plan for Russian projects. Financing, including Russian projects, is offered within international law and international economic and investment agreements.",
-            "5 млн $/€ және одан жоғары жобаларды қаржыландыру стратегиясы: әрекет тәртібі, жеке аванс, бірінші транштың мерзімі, пайыздық мөлшер, ресейлік жобалар үшін бөлек жұмыс жоспары. Ресейлік жобаларды қоса алғанда, қаржыландыру халықаралық құқық пен экономика және инвестиция саласындағы халықаралық келісімдер аясында ұсынылады.",
-            "основание 02", "source 02", "негіз 02"),
+            "5 млн $/€ және одан жоғары жобаларды қаржыландыру стратегиясы: әрекет тәртібі, жеке аванс, бірінші транштың мерзімі, пайыздық мөлшер, ресейлік жобалар үшін бөлек жұмыс жоспары. Ресейлік жобаларды қоса алғанда, қаржыландыру халықаралық құқық пен экономика және инвестиция саласындағы халықаралық келісімдер аясында ұсынылады."),
         doc_card(
             "Пул международных фондов", "International fund pool",
             "Халықаралық қорлар пулі",
@@ -744,23 +741,21 @@ def build_documents():
             f"{C.FUND_COUNT} профиль · {len(C.JURISDICTIONS)} юрисдикция",
             "Источник капитала: международный пул управляющих активами, суверенных фондов, прямых инвестиций, брокеров и альтернативных стратегий, отобранный по лицензии, мандату и юрисдикции.",
             "The source of capital: an international pool of asset managers, sovereign funds, private equity firms, brokers and alternative strategies, screened by licence, mandate and jurisdiction.",
-            "Капитал көзі: лицензия, мандат және юрисдикция бойынша іріктелген халықаралық активтер басқарушылары, суверендік қорлар, тікелей инвестициялар, брокерлер және альтернативті стратегиялар пулі.",
-            "основание 03", "source 03", "негіз 03"),
+            "Капитал көзі: лицензия, мандат және юрисдикция бойынша іріктелген халықаралық активтер басқарушылары, суверендік қорлар, тікелей инвестициялар, брокерлер және альтернативті стратегиялар пулі."),
     ])
 
     terms_rows = "\n".join(
         f"""        <tr>
           <th scope="row" class="terms__k"><span data-ru="{esc(t['ru'])}" data-en="{esc(t['en'])}" data-kk="{esc(t['kk'])}"></span></th>
           <td class="terms__v"><span data-ru="{esc(t['val_ru'])}" data-en="{esc(t['val_en'])}" data-kk="{esc(t['val_kk'])}"></span></td>
-          <td class="terms__src"><span class="src src--{t['src']}">{t['src'][0].upper()}</span></td>
         </tr>""" for t in C.TERMS)
 
     return f"""
 <main id="main">
   <section class="pagehead">
-    <p class="pagehead__eyebrow mono" data-i18n="ph_docs">Source documents</p>
-    <h1 class="pagehead__h" data-ru="Документы-основания" data-en="Source documents" data-kk="Негізгі құжаттар">Документы-основания</h1>
-    <p class="pagehead__lead" data-i18n="ph_docs_lead">Всё, что опубликовано на сайте, сводится к трём документам. Здесь — состав каждого и таблица параметров с привязкой к источнику.</p>
+    <p class="pagehead__eyebrow mono" data-i18n="ph_docs">Документы</p>
+    <h1 class="pagehead__h" data-ru="Документы" data-en="Documents" data-kk="Құжаттар">Документы</h1>
+    <p class="pagehead__lead" data-i18n="ph_docs_lead">Всё, что опубликовано на сайте, сводится к трём документам. Здесь — состав каждого и таблица параметров.</p>
   </section>
 
   <section class="section">
@@ -777,21 +772,21 @@ def build_documents():
   <section class="section">
     <div class="section__head">
       <span class="mono section__idx">01</span>
-      <h2 class="section__h" data-i18n="docs_terms_h">Параметры и их источники</h2>
+      <h2 class="section__h" data-i18n="docs_terms_h">Параметры</h2>
     </div>
-    <table class="terms">
-      <thead>
-        <tr>
-          <th scope="col" data-i18n="col_param">Параметр</th>
-          <th scope="col" data-i18n="col_value">Значение</th>
-          <th scope="col" data-i18n="col_src">Ист.</th>
-        </tr>
-      </thead>
-      <tbody>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица условий" data-i18n-aria="terms_region">
+      <table class="terms">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="col_param">Параметр</th>
+            <th scope="col" data-i18n="col_value">Значение</th>
+          </tr>
+        </thead>
+        <tbody>
 {terms_rows}
-      </tbody>
-    </table>
-    <p class="legend mono" data-i18n="legend">A — Unsecured Targeted Investment Agreement (проект). R — Road Map for Investment (стратегия финансирования). C — подтверждено клиентом.</p>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="section section--dark">

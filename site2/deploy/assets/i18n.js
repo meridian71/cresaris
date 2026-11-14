@@ -40,9 +40,16 @@
     });
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      if (el.hasAttribute("data-menu-toggle")) return;
       var v = dictValue(el.getAttribute("data-i18n"));
       if (v) el.textContent = v;
     });
+    var menuBtn = document.querySelector("[data-menu-toggle]");
+    if (menuBtn) {
+      var open = menuBtn.getAttribute("aria-expanded") === "true";
+      var label = dictValue(open ? "menu_close" : "menu_open");
+      if (label) menuBtn.textContent = label;
+    }
 
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
       var v = dictValue(el.getAttribute("data-i18n-placeholder"));
@@ -166,6 +173,41 @@
       LANGS.forEach(function (l) {
         toggle.setAttribute("data-" + l, FLIP[l][flipped ? "front" : "back"]);
       });
+    });
+  }
+
+  /* ------------------------------------------------------------ mobile nav */
+  var menuToggle = document.querySelector("[data-menu-toggle]");
+  var siteNav = document.getElementById("site-nav");
+  if (menuToggle && siteNav) {
+    function setMenu(open) {
+      menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      siteNav.classList.toggle("is-open", open);
+      document.body.classList.toggle("nav-open", open);
+      var label = dictValue(open ? "menu_close" : "menu_open");
+      if (label) menuToggle.textContent = label;
+    }
+    menuToggle.addEventListener("click", function () {
+      setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+    siteNav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+      if (e.target.closest("#site-nav") || e.target.closest("[data-menu-toggle]")) return;
+      setMenu(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860 && menuToggle.getAttribute("aria-expanded") === "true") {
+        setMenu(false);
+      }
     });
   }
 })();

@@ -275,10 +275,10 @@ for m in re.finditer(r"[a-z0-9-]+\.(?:kz|sg|de|ae|global|fund|capital|partners|i
 
 # The site's own published contact (client-confirmed) is not a leak: funds'
 # websites, emails and phones are. The own email is allow-listed below.
-OWN_EMAIL = "invest.capital.center@gmail.com"
+OWN_EMAIL = "cresarisgroup@gmail.com"
 ALLOWED_DOMAIN_TOKENS = {
     "googleapis.com", "gstatic.com", "w3.org",
-    "gmail.com", "invest.capital",  # own email: invest.capital.center@gmail.com
+    "gmail.com", "cresarisgroup",  # own email: cresarisgroup@gmail.com
 }
 real_domains = {d for d in domains if not any(d.endswith(a) for a in ALLOWED_DOMAIN_TOKENS)}
 if not real_domains:

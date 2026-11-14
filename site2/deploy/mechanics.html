@@ -53,7 +53,8 @@
         <span class="wordmark__sub mono" data-i18n="tagline">Структурирование инвестиционного финансирования</span>
       </span>
     </a>
-    <nav class="nav" aria-label="Основная навигация" data-i18n-aria="nav_aria">
+    <button type="button" class="nav-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-nav" data-i18n="menu_open">Меню</button>
+    <nav class="nav" id="site-nav" aria-label="Основная навигация" data-i18n-aria="nav_aria">
       <a href="mechanics.html" data-nav="mechanics" data-i18n="nav_mechanics">Механика</a>
       <a href="process.html" data-nav="process" data-i18n="nav_process">Процесс</a>
       <a href="funds.html" data-nav="funds" data-i18n="nav_funds">Фонды</a>
@@ -117,104 +118,90 @@
       <h2 class="section__h" data-i18n="terms_h">Механика сделки</h2>
       <p class="section__sub" data-i18n="terms_sub">Параметры взяты из документов-оснований: проект инвестиционного соглашения и дорожной карты финансирования. Буква в букву, с указанием источника.</p>
     </div>
-    <table class="terms">
-      <caption class="visually-hidden" data-i18n="terms_caption">Ключевые условия финансирования</caption>
-      <thead>
-        <tr>
-          <th scope="col" data-i18n="col_param">Параметр</th>
-          <th scope="col" data-i18n="col_value">Значение</th>
-          <th scope="col" data-i18n="col_note">Комментарий</th>
-          <th scope="col" data-i18n="col_src">Ист.</th>
-        </tr>
-      </thead>
-      <tbody>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица условий" data-i18n-aria="terms_region">
+      <table class="terms">
+        <caption class="visually-hidden" data-i18n="terms_caption">Ключевые условия финансирования</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="col_param">Параметр</th>
+            <th scope="col" data-i18n="col_value">Значение</th>
+            <th scope="col" data-i18n="col_note">Комментарий</th>
+          </tr>
+        </thead>
+        <tbody>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Инструмент" data-en="Instrument" data-kk="Құрал">Инструмент</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="Необеспеченное целевое инвестиционное соглашение" data-en="Unsecured Targeted Investment Agreement" data-kk="Кепілсіз мақсатты инвестициялық келіссөз">Необеспеченное целевое инвестиционное соглашение</span></td>
           <td class="terms__note"><span data-ru="Частная двусторонняя финансовая сделка." data-en="A private bilateral financing arrangement." data-kk="Жеке екі жақты қаржылық мәміле.">Частная двусторонняя финансовая сделка.</span></td>
-          <td class="terms__src"><span class="src src--agreement" title="agreement">A</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Размер финансирования" data-en="Financing size" data-kk="Қаржыландыру көлемі">Размер финансирования</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="от $5 млн / €5 млн и выше" data-en="from $5m / €5m and above" data-kk="5 млн $/€ және одан жоғары">от $5 млн / €5 млн и выше</span></td>
           <td class="terms__note"><span data-ru="Сумма и валюта (доллар США или евро) фиксируются в соглашении по каждому проекту; верхний предел не устанавливается." data-en="The amount and the currency (US dollar or euro) are fixed in the agreement per project; no upper limit is set." data-kk="Сома мен валюта (АҚШ доллары немесе еуро) әр жоба бойынша келісімде бекітіледі; жоғарғы шек орнатылмайды.">Сумма и валюта (доллар США или евро) фиксируются в соглашении по каждому проекту; верхний предел не устанавливается.</span></td>
-          <td class="terms__src"><span class="src src--client" title="client">C</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Валюта" data-en="Currency" data-kk="Валюта">Валюта</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="EUR" data-en="EUR" data-kk="EUR">EUR</span></td>
           <td class="terms__note"><span data-ru="Платежи в EUR или иной валюте в расчётных средствах, без права на зачёт." data-en="Payments in EUR or another currency in cleared funds, without set-off." data-kk="Төлемдер EUR немесе басқа валютада есеп ақы арқылы, есептеу құқығы жоқ.">Платежи в EUR или иной валюте в расчётных средствах, без права на зачёт.</span></td>
-          <td class="terms__src"><span class="src src--agreement" title="agreement">A</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Транши" data-en="Tranches" data-kk="Транштар">Транши</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="6 равных траншей" data-en="6 equal tranches" data-kk="6 бірдей транш">6 равных траншей</span></td>
           <td class="terms__note"><span data-ru="Первый транш поступает в течение 1–1,5 месяца после авансирования." data-en="The first tranche is drawn within 1–1.5 months after the advance." data-kk="Аванс берілгеннен кейін бірінші транш 1–1,5 ай ішінде келеді.">Первый транш поступает в течение 1–1,5 месяца после авансирования.</span></td>
-          <td class="terms__src"><span class="src src--agreement" title="agreement">A</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Авансирование" data-en="Advance" data-kk="Аванс">Авансирование</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="Индивидуально, под каждый проект" data-en="Individual, per project" data-kk="Жеке-жеке, әр жобаға">Индивидуально, под каждый проект</span></td>
           <td class="terms__note"><span data-ru="Форма расчёта, объём и график аванса определяются индивидуально для каждого клиента и проекта — по итогам согласования структуры, первого транша и готовности инвестора. Фиксированный публичный порог не применяется." data-en="The form, size and schedule of the advance are determined individually for each client and project, following agreement on the structure, the first tranche and investor readiness. No fixed public threshold applies." data-kk="Есептеу түрі, аванс көлемі мен кестесі әр клиент және жоба үшін жеке-жеке анықталады — құрылым, бірінші транш және инвестордың дайындығы келіссөзден өткеннен кейін. Тұрақты жарияланған шек қолданылмайды.">Форма расчёта, объём и график аванса определяются индивидуально для каждого клиента и проекта — по итогам согласования структуры, первого транша и готовности инвестора. Фиксированный публичный порог не применяется.</span></td>
-          <td class="terms__src"><span class="src src--roadmap" title="roadmap">R</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Ставка" data-en="Interest rate" data-kk="Пайыздық мөлшер">Ставка</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="6,50%–8,00% годовых" data-en="6.50%–8.00% p.a." data-kk="6,50%–8,00% жылдық">6,50%–8,00% годовых</span></td>
           <td class="terms__note"><span data-ru="Расчёт по методу Actual/365, выплата процентов ежеквартально, постфактум. Дорожная карта проекта — 5–8% годовых." data-en="Actual/365 basis, interest payable quarterly in arrears. The project road map states 5–8% p.a." data-kk="Actual/365 әдісі бойынша есептеу, пайыздың тоқсан сайын кейін төленуі. Жобаның жол картасы — 5–8% жылдық.">Расчёт по методу Actual/365, выплата процентов ежеквартально, постфактум. Дорожная карта проекта — 5–8% годовых.</span></td>
-          <td class="terms__src"><span class="src src--agreement" title="agreement">A</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Начало начисления процентов" data-en="Interest commencement" data-kk="Пайыз есептеудің басталуы">Начало начисления процентов</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="через 3–6 месяцев" data-en="after 3–6 months" data-kk="3–6 айдан кейін">через 3–6 месяцев</span></td>
           <td class="terms__note"><span data-ru="На основании основного контракта. По соглашению отсчёт ведётся с даты зачисления финального транша (6-го) в расчётные средства." data-en="Under the main contract. Under the agreement, from the date the final tranche (6) is credited in cleared funds." data-kk="Негізгі шарт негізінде. Келіссөз бойынша есеп соңғы транштың (6-шы) есеп ақына есептелген күнінен бастап жүреді.">На основании основного контракта. По соглашению отсчёт ведётся с даты зачисления финального транша (6-го) в расчётные средства.</span></td>
-          <td class="terms__src"><span class="src src--roadmap" title="roadmap">R</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Срок" data-en="Term" data-kk="Мерзім">Срок</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="3–5 лет" data-en="3–5 years" data-kk="3–5 жыл">3–5 лет</span></td>
           <td class="terms__note"><span data-ru="Не более 5 лет и не длиннее срока исполнения проекта; погашение единовым платежом." data-en="No more than 5 years and no longer than the project execution period; bullet repayment at maturity." data-kk="5 жылдан аспайды және жобаның орындалу мерзімінен ұзақ емес; бір реттік төлеммен өтеледі.">Не более 5 лет и не длиннее срока исполнения проекта; погашение единовым платежом.</span></td>
-          <td class="terms__src"><span class="src src--agreement" title="agreement">A</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Вознаграждение" data-en="Arrangement fee" data-kk="Ақыратым">Вознаграждение</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="3% (EUR/USD)" data-en="3% (EUR/USD)" data-kk="3% (EUR/USD)">3% (EUR/USD)</span></td>
           <td class="terms__note"><span data-ru="Согласуется в письменной форме; банковские, юридические и трансферные расходы — по взаимному согласованию." data-en="Agreed in writing; bank, legal and transfer charges are borne as mutually agreed." data-kk="Жазбаша келіссөзмен шешіледі; банк, заң және аударым шығындары — өзара келіссөз бойынша.">Согласуется в письменной форме; банковские, юридические и трансферные расходы — по взаимному согласованию.</span></td>
-          <td class="terms__src"><span class="src src--agreement" title="agreement">A</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Просрочка" data-en="Default interest" data-kk="Мерзімінен өткен төлем">Просрочка</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="6,50% + 0,50% годовых" data-en="6.50% + 0.50% p.a." data-kk="6,50% + 0,50% жылдық">6,50% + 0,50% годовых</span></td>
           <td class="terms__note"><span data-ru="Начисляется ежедневно с даты просрочки до фактической оплаты." data-en="Accrues daily from the due date until actual payment." data-kk="Мерзімінен өткен күннен бастап нақты төлемге дейін күнделікті есептеледі.">Начисляется ежедневно с даты просрочки до фактической оплаты.</span></td>
-          <td class="terms__src"><span class="src src--agreement" title="agreement">A</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Обеспечение" data-en="Security" data-kk="Кепіл">Обеспечение</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="Необеспеченное" data-en="Unsecured" data-kk="Кепілсіз">Необеспеченное</span></td>
           <td class="terms__note"><span data-ru="Ипотека, залог или обременение не создаются, если не согласованы письменно обеими сторонами." data-en="No mortgage, pledge or charge is created unless agreed in writing by both parties." data-kk="Ипотека, кепіл немесе ауыртпалық екі тараптың жазбаша келіссөзі болмайынша жасалмайды.">Ипотека, залог или обременение не создаются, если не согласованы письменно обеими сторонами.</span></td>
-          <td class="terms__src"><span class="src src--agreement" title="agreement">A</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Применимое право" data-en="Governing law" data-kk="Қолданылатын құқық">Применимое право</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="Международное право и соглашения в сфере экономики и инвестиций" data-en="International law and economic and investment agreements" data-kk="Халықаралық құқық және экономика мен инвестиция саласындағы келісімдер">Международное право и соглашения в сфере экономики и инвестиций</span></td>
           <td class="terms__note"><span data-ru="Применимое право определяется соглашением сторон; английское право может применяться наряду с международным правом и международными соглашениями в сфере экономики и инвестиций." data-en="The governing law follows the parties&#x27; agreement; English law may apply alongside international law and international economic and investment agreements." data-kk="Қолданылатын құқық тараптардың келісімімен анықталады; ағылшын құқығы халықаралық құқықпен және экономика мен инвестиция саласындағы халықаралық келісімдермен қатар қолданылуы мүмкін.">Применимое право определяется соглашением сторон; английское право может применяться наряду с международным правом и международными соглашениями в сфере экономики и инвестиций.</span></td>
-          <td class="terms__src"><span class="src src--client" title="client">C</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Условия до выдачи" data-en="Conditions precedent" data-kk="Беруге дейінгі шарттар">Условия до выдачи</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="KYC/AML, бенефициары, реквизиты счёта" data-en="KYC/AML, beneficial ownership, account details" data-kk="KYC/AML, пайда алушылар, шот деректері">KYC/AML, бенефициары, реквизиты счёта</span></td>
           <td class="terms__note"><span data-ru="Учредительные документы, комплаенс, бенефициарные владельцы и подтверждение назначенного счёта." data-en="Constitutional documents, compliance, beneficial owners and confirmation of the designated account." data-kk="Құрылу құжаттары, комплайенс, нақты пайда алушылар және тағайындалған шоттың расталуы.">Учредительные документы, комплаенс, бенефициарные владельцы и подтверждение назначенного счёта.</span></td>
-          <td class="terms__src"><span class="src src--agreement" title="agreement">A</span></td>
         </tr>
         <tr class="terms__row">
           <th scope="row" class="terms__k"><span data-ru="Спорные вопросы" data-en="Dispute resolution" data-kk="Дауларды шешу">Спорные вопросы</span></th>
           <td class="terms__v"><span class="terms__val" data-ru="Международная площадка топового банка" data-en="International platform of a top-tier bank" data-kk="Жетекші банктің халықаралық алаңы">Международная площадка топового банка</span></td>
           <td class="terms__note"><span data-ru="Дополнительная опция: решение спорных вопросов возможно в любом топовом банке на международной площадке; стоимость решения зависит от уровня сложности." data-en="An additional option: disputes can be resolved on the international platform of any top-tier bank; the cost depends on the level of complexity." data-kk="Қосымша опция: дауларды кез келген жетекші банктің халықаралық алаңында шешуге болады; шешімнің құны күрделілік деңгейіне байланысты.">Дополнительная опция: решение спорных вопросов возможно в любом топовом банке на международной площадке; стоимость решения зависит от уровня сложности.</span></td>
-          <td class="terms__src"><span class="src src--client" title="client">C</span></td>
         </tr>
-      </tbody>
-    </table>
-    <p class="legend mono" data-i18n="legend">A — Unsecured Targeted Investment Agreement (проект). R — Road Map for Investment (стратегия финансирования). C — подтверждено клиентом.</p>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="section section--dark" id="pool">
@@ -390,7 +377,7 @@
       </div>
       <div class="cta__actions">
         <a class="btn btn--solid btn--lg" href="company.html"><span data-ru="Контакты и реквизиты" data-en="Contacts and details" data-kk="Байланыс және деректер">Контакты и реквизиты</span></a>
-        <a class="btn btn--ghost btn--lg" href="documents.html"><span data-ru="Документы-основания" data-en="Source documents" data-kk="Негізгі құжаттар">Документы-основания</span></a>
+        <a class="btn btn--ghost btn--lg" href="documents.html"><span data-ru="Документы" data-en="Documents" data-kk="Құжаттар">Документы</span></a>
       </div>
     </div>
   </section>

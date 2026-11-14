@@ -197,8 +197,10 @@ check("США добавлены в юрисдикции пула (ru/en/kk)",
       "Соединённые Штаты" in funds and "United States" in funds and "АҚШ" in funds)
 check("в documents счётчики пула: 83 профиля и 8 юрисдикций",
       "83 профиля" in pages["documents.html"] and "8 юрисдикций" in pages["documents.html"])
-check("легенда источников: C — подтверждено клиентом",
-      "C — подтверждено клиентом" in ALL_TEXT and "src--client" in ALL)
+check("колонка и метки источников убраны с сайта",
+      "col_src" not in ALL and "terms__src" not in ALL and "src--agreement" not in ALL
+      and "src--roadmap" not in ALL and "src--client" not in ALL
+      and "data-i18n=\"legend\"" not in ALL and "основание 0" not in ALL)
 
 # ---------------------------------------------------------------- 9. визитка — вход
 head("9. Онлайн-визитка как основной вход")
@@ -209,7 +211,7 @@ check("с визитки есть кнопка на полный сайт", 'hre
 check("полный сайт живёт на mechanics.html", "terms__row" in mech)
 check("на визитке нет заглушек и нет навигации полного сайта",
       cardpage.count("[●]") == 0 and 'class="nav"' not in cardpage)
-check("контакты на визитке кликабельны", "mailto:invest.capital.center@gmail.com" in cardpage)
+check("контакты на визитке кликабельны", "mailto:cresarisgroup@gmail.com" in cardpage)
 
 # ---------------------------------------------------------------- 10. чистка служебных формулировок
 head("10. Нет служебных формулировок и заглушек")
