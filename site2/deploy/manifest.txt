@@ -4,7 +4,7 @@ languages: ru (default), en (?lang=en), kk/kz (?lang=kz)
 
 sha256                                                               bytes  path
 ed97f3331ea758fa959faaa4f67a10d5c80eb1d9058363d4b26f61623706dba2      3032  .htaccess
-6be778d10715f45b8976beefdf9eb1a09e66063ba0e65dada5c1789f936c4d28     37696  assets/app.css
+b7d545a03368627ed69f6bad1b1129a3bbd5f59d93a689181dbad19302d5f2b3     38658  assets/app.css
 819ed6d5dec759345ea8c9f06648bfef92cc803a810ee70bf1c638ce9db3ce6a       396  assets/favicon.svg
 f8c22ec1804bd6966b70f43ac7c327025645b4c09597117fca2a5a6c750106fe      6912  assets/fonts/ibm-plex-mono-400-cyrillic-ext.woff2
 7635422bd10ddbbcb0e0caa1154b928298f5c8319b8c00b30978d4395f4783ce      8356  assets/fonts/ibm-plex-mono-400-cyrillic.woff2
@@ -51,4 +51,4 @@ d4ba23f13c4a4dbbd38a4323f440a9b24baa693800714b04567c722a66142f0c     24351  proc
 481ca9d845af49ddab6f7eba690a700c2c1b8930b2b8cecf9870caf9544d265a        70  robots.txt
 e78e87e722b14b38e01d6abfc2a80ef9b147920adef7b8fb6bf2b098d1ee0b1f       443  sitemap.xml
 
-files: 47   bytes: 1258980   (1229 KiB)
+files: 47   bytes: 1259942   (1230 KiB)
