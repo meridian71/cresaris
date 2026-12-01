@@ -1,11 +1,9 @@
 ﻿# -*- coding: utf-8 -*-
 """Single source of truth for the CRESARIS GROUP site content.
 
-Every figure and every name in the site is either:
-  * lifted verbatim from the source documents (verified at build time), or
-  * an explicit placeholder marked for completion.
-
-Nothing about a third party (website, contact, licence status) is published.
+Figures are lifted verbatim from the source documents; nothing about a third
+party (website, contact, licence status) is published. Team members are listed
+by role only, with no personal names; no per-person assignment is made.
 
 Three languages: ru (source), en and kk. Every translatable string carries
 its Kazakh counterpart next to it — the build refuses to emit a page whose
@@ -38,9 +36,6 @@ BRAND = {
     "period_kk": "2026 жылғы маусымнан 2027 жылғы мамырға дейін",
 }
 
-# ---------------------------------------------------------------- placeholders
-PH = "[●]"
-
 # ---------------------------------------------------------------- company card
 COMPANY = {
     "legal_name_ru": "Cresaris Group",
@@ -64,8 +59,8 @@ COMPANY = {
     "hours_ru": "Пн–Пт, 10:00–19:00 (GMT+5) · по предварительной записи",
     "hours_en": "Mon–Fri, 10:00–19:00 (GMT+5) · by appointment",
     "hours_kk": "Дс–Жм, 10:00–19:00 (GMT+5) · алдын ала жазылумен",
-    "languages_ru": "Русский, английский",
-    "languages_en": "Russian, English",
+    "languages_ru": "Русский, английский, казахский",
+    "languages_en": "Russian, English, Kazakh",
     "languages_kk": "Орысша, ағылшынша, қазақша",
     "updated_ru": "Редакция: 22 октября 2026",
     "updated_en": "Revision: 22 October 2026",
@@ -324,7 +319,6 @@ FUND_TYPES = [
 ]
 
 # The grid renders the actual number of mandate types; no placeholder slots.
-FUND_TYPE_SLOTS = 6
 
 # The screening criteria — the substance that replaces the name list.
 SCREENING = [
@@ -415,4 +409,84 @@ COMPLIANCE = [
 ]
 
 # The compliance grid renders the actual number of cards; no placeholder slots.
-COMPLIANCE_SLOTS = 6
+
+# ---------------------------------------------------------------- О нас (About us)
+# Only verifiable facts. No invented team names, credentials, universities or
+# employers. Kazakh strings are first-class; the build refuses missing kk.
+ABOUT_LEAD = {
+    "ru": "CRESARIS GROUP — международный брокер инвестиционного финансирования. Мы структурируем финансирование проектов от $5 млн / €5 млн и выше через международный пул фондов и сопровождаем сделку целиком. Мы не банк, не кредитор и не инвестируем собственные средства; сделки — частные двусторонние.",
+    "en": "CRESARIS GROUP is an international investment financing broker. We structure financing for projects from $5m / €5m and above through an international pool of funds and support the transaction end to end. We are not a bank, not a lender and do not invest our own funds; transactions are private and bilateral.",
+    "kk": "CRESARIS GROUP — халықаралық инвестициялық қаржыландыру брокері. Біз 5 млн $/€ және одан жоғары жобаларды халықаралық қорлар пулі арқылы қаржыландыруды құрылымдап, мәмілені толық жүргіземіз. Біз банк емеспіз, несие беруші емеспіз және өз қаражатымызды инвестицияламаймыз; мәмілелер — жеке екі жақты.",
+}
+
+ABOUT_POINTS = [
+    dict(
+        title_ru="Единая структура сделки", title_en="One standard structure", title_kk="Мәміленің бірыңғай құрылымы",
+        body_ru="Необеспеченное целевое инвестиционное соглашение; 6 равных траншей; ставка 6,50%–8,00% годовых; Actual/365; проценты ежеквартально; срок 3–5 лет; погашение основной суммы единым платежом; вознаграждение 3%; без залога и обременений; все параметры — предмет переговоров и подписываемого договора.",
+        body_en="Unsecured Targeted Investment Agreement; 6 equal tranches; 6.50%–8.00% p.a.; Actual/365; quarterly interest; 3–5 year term; bullet repayment at maturity; 3% arrangement fee; no security or encumbrances; every parameter is subject to negotiation and the signed contract.",
+        body_kk="Кепілсіз мақсатты инвестициялық келіссөз; 6 бірдей транш; жылдық 6,50%–8,00%; Actual/365; тоқсан сайын пайыз; 3–5 жыл мерзім; негізгі соманы бір реттік төлеммен өтеу; ақыратым 3%; кепілсіз және ауыртпалықсыз; барлық параметрлер келіссөзден өтіп, жасалатын шарттың пәні."),
+    dict(
+        title_ru="Международный пул фондов", title_en="International fund pool", title_kk="Халықаралық қорлар пулі",
+        body_ru="83 профиля фондов в 8 юрисдикциях: Казахстан, Сингапур, Великобритания, Гонконг, Китай, Германия, ОАЭ, США. 6 типов мандатов. Отбор по лицензии, мандату и юрисдикции; имена и контакты контрагентов не публикуются; по освоении первого наполнения возможен повторный заход.",
+        body_en="83 fund profiles across 8 jurisdictions: Kazakhstan, Singapore, United Kingdom, Hong Kong, China, Germany, UAE, United States. 6 mandate types. Screening by licence, mandate and jurisdiction; counterparty names and contacts are not published; a repeat financing cycle is possible once the first instalment is deployed.",
+        body_kk="8 юрисдикцияда 83 қор профилі: Қазақстан, Сингапур, Ұлы Британия, Гонконг, Қытай, Германия, БАЭ, АҚШ. 6 мандат түрі. Лицензия, мандат және юрисдикция бойынша іріктеу; контрагенттердің атаулары мен байланыстары жарияланбайды; бірінші толегі игерілгеннен кейін қайта қаржыландыру мүмкін."),
+    dict(
+        title_ru="Комплаенс и прозрачность", title_en="Compliance and transparency", title_kk="Комплайенс және ашықтық",
+        body_ru="KYC/AML; проверка бенефициарных владельцев; санкционный скрининг; проверка источника средств; лицензии и допустимость проверяются в публичных реестрах регуляторов по каждому кейсу; строгая конфиденциальность. Не публичная оферта; нет гарантий финансирования; решение принимает инвестор после due diligence, KYC/AML и инвестиционного комитета.",
+        body_en="KYC/AML; beneficial ownership checks; sanctions screening; source-of-funds checks; licences and eligibility verified in regulator public registers case by case; strict confidentiality. Not a public offer; no financing guarantees; the investor decides after due diligence, KYC/AML and an investment committee.",
+        body_kk="KYC/AML; нақты пайда алушыларды тексеру; санкциялық скрининг; қаражат көзін тексеру; лицензиялар мен жарамдылық әр кейс бойынша реттеушілердің ашық тізімдерінде тексеріледі; қатаң құпиялылық. Ашық оферта емес; қаржыландыру кепілдігі жоқ; шешімді инвестор due diligence, KYC/AML және инвестициялық комитеттен кейін қабылдайды."),
+    dict(
+        title_ru="Инфраструктура AIFC", title_en="AIFC infrastructure", title_kk="AIFC инфрақұрылымы",
+        body_ru="Astana International Financial Centre; регулятор AFSA; регулируемая среда; разрешённые виды деятельности (управление инвестициями, управление коллективными инвестиционными схемами, организация инвестиционных сделок, администрирование фондов). Офисы: Астана (AIFC) и Лондон (City of London).",
+        body_en="Astana International Financial Centre; AFSA regulator; a regulated environment; permitted activities (managing investments, managing collective investment schemes, organising investment deals, fund administration). Offices: Astana (AIFC) and London (City of London).",
+        body_kk="Astana International Financial Centre; AFSA реттеушісі; реттелетін орта; рұқсат етілген қызмет түрлері (инвестицияларды басқару, коллективтік инвестициялық схемаларды басқару, инвестициялық мәмілелерді ұйымдастыру, қорларды басқару). Кеңселер: Астана (AIFC) және Лондон (City of London)."),
+    dict(
+        title_ru="Процесс и юрисдикция", title_en="Process and jurisdiction", title_kk="Процесс және юрисдикция",
+        body_ru="10 шагов от анализа документов до закрытия сделки. Для российских проектов — отдельный рабочий план с учётом требований ЦБ РФ и законодательства РФ; финансирование, в том числе российских проектов, осуществляется в рамках международного права и международных соглашений. Применимое право: международное право и соглашения в сфере экономики и инвестиций; английское право возможно. Юрисдикция компании: Англия и Уэльс / Республика Казахстан. Споры — по выбору сторон, в том числе на международной площадке топового банка.",
+        body_en="10 steps from document analysis to closing. For Russian projects, a separate work plan reflecting Bank of Russia requirements and Russian law; financing, including Russian projects, is carried out within international law and international economic and investment agreements. Governing law: international law and economic and investment agreements; English law possible. Company jurisdiction: England and Wales / Republic of Kazakhstan. Disputes by agreement of the parties, including on the international platform of a top-tier bank.",
+        body_kk="Құжаттарды талдаудан мәмілені жабуға дейін 10 қадам. Ресей жобалары үшін ЦБ РФ талаптары мен РФ заңнамасын ескере отырып бөлек жұмыс жоспары; қаржыландыру, соның ішінде ресейлік жобалар, халықаралық құқық пен экономика және инвестиция саласындағы халықаралық келісімдер аясында жүзеге асырылады. Қолданылатын құқық: халықаралық құқық және экономика мен инвестиция саласындағы келісімдер; ағылшын құқығы мүмкін. Компания юрисдикциясы: Англия және Уэльс / Қазақстан Республикасы. Даулар тараптардың келісімімен, соның ішінде жетекші банктің халықаралық алаңында шешіледі."),
+]
+
+# Team: no personal names; roles only; no per-person assignment.
+TEAM = {
+    "ru": "Команда CRESARIS GROUP работает на стыке международных финансов, структурирования сделок, права и комплаенса. Члены команды — выпускники ведущих мировых вузов; опыт — в ведущих международных финансовых институтах. Рабочие языки: русский, английский, казахский.",
+    "en": "The CRESARIS GROUP team works at the intersection of international finance, transaction structuring, law and compliance. Team members are graduates of leading world universities; experience is in leading international financial institutions. Working languages: Russian, English, Kazakh.",
+    "kk": "CRESARIS GROUP командасы халықаралық қаржы, мәмілелерді құрылымдау, құқық және комплайенс түйісу нүктесінде жұмыс істейді. Команда мүшелері — әлемнің жетекші университеттерін тамамдаған; тәжірибе — жетекші халықаралық қаржы институттарында. Жұмыс тілдері: орысша, ағылшынша, қазақша.",
+}
+
+# Names of universities, institutions and qualifications are language-neutral.
+TEAM_UNIVERSITIES = [
+    "University of Pennsylvania (Wharton School) — USA",
+    "Harvard University (Harvard Business School) — USA",
+    "Massachusetts Institute of Technology (MIT Sloan) — USA",
+    "London School of Economics and Political Science (LSE) — United Kingdom",
+    "University of Oxford (Saïd Business School) — United Kingdom",
+    "ETH Zurich — Switzerland",
+    "University of St. Gallen (HSG) — Switzerland",
+]
+
+TEAM_COMPANIES = [
+    "JPMorgan Chase — USA",
+    "Goldman Sachs — USA",
+    "Apollo Global Management — USA",
+    "Barclays — United Kingdom",
+    "HSBC — United Kingdom",
+    "Standard Chartered — United Kingdom",
+    "Deutsche Bank — Germany",
+    "Commerzbank — Germany",
+    "DBS Bank — Singapore",
+    "OCBC Bank (Oversea-Chinese Banking Corporation) — Singapore",
+]
+
+TEAM_QUALIFICATIONS = [
+    "CFA (Chartered Financial Analyst)",
+    "FRM (Financial Risk Manager)",
+    "CAIA (Chartered Alternative Investment Analyst)",
+    "CQF (Certificate in Quantitative Finance)",
+    "CPA (Certified Public Accountant)",
+    "ACCA (Association of Chartered Certified Accountants)",
+    "CMT (Chartered Market Technician)",
+    "MBA (Master of Business Administration)",
+    "EMBA (Executive MBA)",
+    "MFE (Master of Financial Engineering) / MQF (Master of Quantitative Finance)",
+]

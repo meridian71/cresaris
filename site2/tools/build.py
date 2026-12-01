@@ -235,12 +235,6 @@ def build_index():
         <p class="ccard__b"><span data-ru="{esc(c['body_ru'])}" data-en="{esc(c['body_en'])}" data-kk="{esc(c['body_kk'])}"></span></p>
       </article>""" for c in C.COMPLIANCE)
 
-    comp_slots = "\n".join(
-        f"""      <article class="ccard ccard--empty reveal">
-        <span class="slot__mark" aria-hidden="true">+</span>
-        <span class="slot__label mono" data-ru="свободная позиция" data-en="open slot" data-kk="бос орын">свободная позиция</span>
-      </article>""" for _ in range(max(0, C.COMPLIANCE_SLOTS - len(C.COMPLIANCE))))
-
     # Mixed sample of jurisdictions for the landing page
     preview = "\n".join(
         f"""        <li class="chip reveal">
@@ -352,7 +346,6 @@ def build_index():
     </div>
     <div class="ccards">
 {comp}
-{comp_slots}
     </div>
   </section>
 
@@ -438,12 +431,6 @@ def build_funds():
           <p class="ftype__b"><span data-ru="{esc(t['ru_txt'])}" data-en="{esc(t['en_txt'])}" data-kk="{esc(t['kk_txt'])}">{esc(t['ru_txt'])}</span></p>
         </article>""" for t in C.FUND_TYPES)
 
-    type_slots = "\n".join(
-        f"""        <article class="ftype ftype--empty reveal">
-          <span class="slot__mark" aria-hidden="true">+</span>
-          <span class="slot__label mono" data-ru="свободная позиция" data-en="open slot" data-kk="бос орын">свободная позиция</span>
-        </article>""" for _ in range(max(0, C.FUND_TYPE_SLOTS - len(C.FUND_TYPES))))
-
     screen = "\n".join(
         f"""        <li class="scr reveal">
           <span class="scr__n mono">{i:02d}</span>
@@ -480,7 +467,6 @@ def build_funds():
     </div>
     <div class="ftypes">
 {types}
-{type_slots}
     </div>
   </section>
 
@@ -520,6 +506,19 @@ def build_funds():
 
 
 def build_company():
+    about_points = "\n".join(
+        f"""        <article class="note reveal">
+          <h3 class="note__t"><span data-ru="{esc(p['title_ru'])}" data-en="{esc(p['title_en'])}" data-kk="{esc(p['title_kk'])}"></span></h3>
+          <p class="note__b"><span data-ru="{esc(p['body_ru'])}" data-en="{esc(p['body_en'])}" data-kk="{esc(p['body_kk'])}"></span></p>
+        </article>""" for p in C.ABOUT_POINTS)
+
+    def _list(items):
+        return "\n".join(f'            <li>{esc(i)}</li>' for i in items)
+
+    team_unis = _list(C.TEAM_UNIVERSITIES)
+    team_companies = _list(C.TEAM_COMPANIES)
+    team_quals = _list(C.TEAM_QUALIFICATIONS)
+
     offices = "\n".join(
         f"""      <article class="office reveal">
         <p class="office__code mono">{esc(o['code'])}</p>
@@ -582,6 +581,7 @@ def build_company():
           <dl class="card__kv">
             <div><dt class="mono">E</dt><dd><a href="mailto:{esc(C.COMPANY['email_ru'])}">{esc(C.COMPANY['email_ru'])}</a></dd></div>
             <div><dt class="mono">L</dt><dd><span data-ru="по запросу" data-en="on request" data-kk="сұрау бойынша">по запросу</span></dd></div>
+            <div><dt class="mono">T</dt><dd><span data-ru="Команда на стыке международных финансов, структурирования, права и комплаенса" data-en="Team at the intersection of international finance, structuring, law and compliance" data-kk="Халықаралық қаржы, құрылымдау, құқық және комплайенс түйісу нүктесіндегі команда"></span></dd></div>
           </dl>
           <div class="card__bottom mono">
             <span data-ru="{esc(C.COMPANY['updated_ru'])}" data-en="{esc(C.COMPANY['updated_en'])}" data-kk="{esc(C.COMPANY['updated_kk'])}">{esc(C.COMPANY['updated_ru'])}</span>
@@ -595,9 +595,45 @@ def build_company():
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="about">
     <div class="section__head">
       <span class="mono section__idx">01</span>
+      <h2 class="section__h" data-i18n="about_h">О нас</h2>
+      <p class="section__sub" data-i18n="about_sub">Кто мы, что структурируем и на каких принципах работаем.</p>
+    </div>
+    <p class="about-lead"><span data-ru="{esc(C.ABOUT_LEAD['ru'])}" data-en="{esc(C.ABOUT_LEAD['en'])}" data-kk="{esc(C.ABOUT_LEAD['kk'])}"></span></p>
+    <div class="notes about-points">
+{about_points}
+    </div>
+    <div class="note reveal team-note">
+      <h3 class="note__t" data-i18n="team_h">Команда</h3>
+      <p class="note__b"><span data-ru="{esc(C.TEAM['ru'])}" data-en="{esc(C.TEAM['en'])}" data-kk="{esc(C.TEAM['kk'])}"></span></p>
+      <div class="team-cols">
+        <div class="team-col">
+          <h4 class="team-col__h"><span data-ru="Образование" data-en="Education" data-kk="Білім"></span></h4>
+          <ul class="team-list">
+{team_unis}
+          </ul>
+        </div>
+        <div class="team-col">
+          <h4 class="team-col__h"><span data-ru="Опыт работы" data-en="Experience" data-kk="Жұмыс тәжірибесі"></span></h4>
+          <ul class="team-list">
+{team_companies}
+          </ul>
+        </div>
+        <div class="team-col">
+          <h4 class="team-col__h"><span data-ru="Квалификации и степени" data-en="Qualifications and degrees" data-kk="Біліктілік пен дәрежелер"></span></h4>
+          <ul class="team-list">
+{team_quals}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <span class="mono section__idx">02</span>
       <h2 class="section__h" data-i18n="offices_h">Офисы</h2>
       <p class="section__sub" data-i18n="offices_sub">Два юридических адреса: международный финансовый центр в Астане и офис в Сити Лондона.</p>
     </div>
@@ -608,7 +644,7 @@ def build_company():
 
   <section class="section">
     <div class="section__head">
-      <span class="mono section__idx">02</span>
+      <span class="mono section__idx">03</span>
       <h2 class="section__h" data-i18n="card_h">Реквизиты</h2>
     </div>
     <dl class="kvs">
@@ -618,7 +654,7 @@ def build_company():
 
   <section class="section section--dark">
     <div class="section__head">
-      <span class="mono section__idx">03</span>
+      <span class="mono section__idx">04</span>
       <h2 class="section__h" data-i18n="card_note_h">Как читать эту визитку</h2>
     </div>
     <div class="notes">
@@ -675,6 +711,7 @@ def build_card():
             <div><dt class="mono">E</dt><dd><a href="mailto:{email}">{email}</a></dd></div>
             <div><dt class="mono">W</dt><dd>{esc(C.COMPANY['web_ru'])}</dd></div>
             <div><dt class="mono">L</dt><dd><span data-ru="по запросу" data-en="on request" data-kk="сұрау бойынша"></span></dd></div>
+            <div><dt class="mono">T</dt><dd><span data-ru="Команда на стыке международных финансов, структурирования, права и комплаенса" data-en="Team at the intersection of international finance, structuring, law and compliance" data-kk="Халықаралық қаржы, құрылымдау, құқық және комплайенс түйісу нүктесіндегі команда"></span></dd></div>
             <div><dt class="mono">H</dt><dd><span data-ru="{esc(C.COMPANY['hours_ru'])}" data-en="{esc(C.COMPANY['hours_en'])}" data-kk="{esc(C.COMPANY['hours_kk'])}"></span></dd></div>
           </dl>
           <div class="card__bottom mono">
@@ -771,7 +808,7 @@ def build_documents():
 
   <section class="section">
     <div class="section__head">
-      <span class="mono section__idx">01</span>
+      <span class="mono section__idx">02</span>
       <h2 class="section__h" data-i18n="docs_terms_h">Параметры</h2>
     </div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица условий" data-i18n-aria="terms_region">
@@ -791,7 +828,7 @@ def build_documents():
 
   <section class="section section--dark">
     <div class="section__head">
-      <span class="mono section__idx">02</span>
+      <span class="mono section__idx">03</span>
       <h2 class="section__h" data-i18n="docs_scope_h">Границы публикации</h2>
     </div>
     <div class="notes">

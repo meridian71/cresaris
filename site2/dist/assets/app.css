@@ -1309,3 +1309,14 @@ a { color: inherit; text-decoration: none; }
   }
   .card__face--back { transform: none !important; }
 }
+
+
+/* ---- О нас / About us ---- */
+.about-lead { max-width: 62ch; margin: 0 0 1.6rem; font-size: 1.08rem; line-height: 1.6; }
+.about-points { margin-bottom: 1.2rem; }
+.team-note { margin-top: .4rem; }
+.team-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem 2rem; margin-top: 1.4rem; }
+.team-col__h { margin: 0 0 .6rem; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: oklch(0.66 0.1 74); }
+.team-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.team-list li { font-size: .92rem; line-height: 1.45; padding-left: 1rem; position: relative; }
+.team-list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: oklch(0.66 0.1 74); }
