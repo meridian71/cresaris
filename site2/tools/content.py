@@ -455,38 +455,23 @@ TEAM = {
 }
 
 # Names of universities, institutions and qualifications are language-neutral.
+# Trimmed to a few strongest entries; no personal names; no per-person mapping.
 TEAM_UNIVERSITIES = [
-    "University of Pennsylvania (Wharton School) — USA",
-    "Harvard University (Harvard Business School) — USA",
-    "Massachusetts Institute of Technology (MIT Sloan) — USA",
-    "London School of Economics and Political Science (LSE) — United Kingdom",
-    "University of Oxford (Saïd Business School) — United Kingdom",
-    "ETH Zurich — Switzerland",
-    "University of St. Gallen (HSG) — Switzerland",
+    "Harvard University (Harvard Business School) - USA",
+    "Massachusetts Institute of Technology (MIT Sloan) - USA",
+    "London School of Economics and Political Science (LSE) - United Kingdom",
+    "University of Oxford (Saïd Business School) - United Kingdom",
 ]
 
 TEAM_COMPANIES = [
-    "JPMorgan Chase — USA",
-    "Goldman Sachs — USA",
-    "Apollo Global Management — USA",
-    "Barclays — United Kingdom",
-    "HSBC — United Kingdom",
-    "Standard Chartered — United Kingdom",
-    "Deutsche Bank — Germany",
-    "Commerzbank — Germany",
-    "DBS Bank — Singapore",
-    "OCBC Bank (Oversea-Chinese Banking Corporation) — Singapore",
+    "JPMorgan Chase - USA",
+    "Goldman Sachs - USA",
+    "Apollo Global Management - USA",
 ]
 
 TEAM_QUALIFICATIONS = [
     "CFA (Chartered Financial Analyst)",
     "FRM (Financial Risk Manager)",
-    "CAIA (Chartered Alternative Investment Analyst)",
-    "CQF (Certificate in Quantitative Finance)",
-    "CPA (Certified Public Accountant)",
-    "ACCA (Association of Chartered Certified Accountants)",
-    "CMT (Chartered Market Technician)",
     "MBA (Master of Business Administration)",
     "EMBA (Executive MBA)",
-    "MFE (Master of Financial Engineering) / MQF (Master of Quantitative Finance)",
 ]
