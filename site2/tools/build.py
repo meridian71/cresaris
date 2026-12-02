@@ -244,6 +244,19 @@ def build_index():
 
     prio_count = len(C.JURISDICTIONS)
 
+    about_points = "\n".join(
+        f"""        <article class="note reveal">
+          <h3 class="note__t"><span data-ru="{esc(p['title_ru'])}" data-en="{esc(p['title_en'])}" data-kk="{esc(p['title_kk'])}"></span></h3>
+          <p class="note__b"><span data-ru="{esc(p['body_ru'])}" data-en="{esc(p['body_en'])}" data-kk="{esc(p['body_kk'])}"></span></p>
+        </article>""" for p in C.ABOUT_POINTS)
+
+    def _team_list(items):
+        return "\n".join(f'            <li>{esc(i)}</li>' for i in items)
+
+    team_unis = _team_list(C.TEAM_UNIVERSITIES)
+    team_companies = _team_list(C.TEAM_COMPANIES)
+    team_quals = _team_list(C.TEAM_QUALIFICATIONS)
+
     body = f"""
 <main id="main">
   <section class="hero">
@@ -346,6 +359,42 @@ def build_index():
     </div>
     <div class="ccards">
 {comp}
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section__head">
+      <span class="mono section__idx">05</span>
+      <h2 class="section__h" data-i18n="about_h">О нас</h2>
+      <p class="section__sub" data-i18n="about_sub">Кто мы, что структурируем и на каких принципах работаем.</p>
+    </div>
+    <p class="about-lead"><span data-ru="{esc(C.ABOUT_LEAD['ru'])}" data-en="{esc(C.ABOUT_LEAD['en'])}" data-kk="{esc(C.ABOUT_LEAD['kk'])}"></span></p>
+    <div class="notes about-points">
+{about_points}
+    </div>
+    <div class="note reveal team-note">
+      <h3 class="note__t" data-i18n="team_h">Команда</h3>
+      <p class="note__b"><span data-ru="{esc(C.TEAM['ru'])}" data-en="{esc(C.TEAM['en'])}" data-kk="{esc(C.TEAM['kk'])}"></span></p>
+      <div class="team-cols">
+        <div class="team-col">
+          <h4 class="team-col__h"><span data-ru="Образование" data-en="Education" data-kk="Білім"></span></h4>
+          <ul class="team-list">
+{team_unis}
+          </ul>
+        </div>
+        <div class="team-col">
+          <h4 class="team-col__h"><span data-ru="Опыт работы" data-en="Experience" data-kk="Жұмыс тәжірибесі"></span></h4>
+          <ul class="team-list">
+{team_companies}
+          </ul>
+        </div>
+        <div class="team-col">
+          <h4 class="team-col__h"><span data-ru="Квалификации и степени" data-en="Qualifications and degrees" data-kk="Біліктілік пен дәрежелер"></span></h4>
+          <ul class="team-list">
+{team_quals}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
