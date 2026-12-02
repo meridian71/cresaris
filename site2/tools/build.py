@@ -711,7 +711,7 @@ def build_card():
             <div><dt class="mono">E</dt><dd><a href="mailto:{email}">{email}</a></dd></div>
             <div><dt class="mono">W</dt><dd>{esc(C.COMPANY['web_ru'])}</dd></div>
             <div><dt class="mono">L</dt><dd><span data-ru="по запросу" data-en="on request" data-kk="сұрау бойынша"></span></dd></div>
-            <div><dt class="mono">T</dt><dd><span data-ru="Команда на стыке международных финансов, структурирования, права и комплаенса" data-en="Team at the intersection of international finance, structuring, law and compliance" data-kk="Халықаралық қаржы, құрылымдау, құқық және комплайенс түйісу нүктесіндегі команда"></span></dd></div>
+            <div><dt class="mono">T</dt><dd><span data-ru="Команда: выпускники ведущих мировых вузов, опыт в топовых финансовых институтах" data-en="Team: graduates of leading world universities, experience at top financial institutions" data-kk="Команда: әлемнің жетекші университеттерін тамамдаған, жетекші қаржы институттарында тәжірибесі бар"></span></dd></div>
             <div><dt class="mono">H</dt><dd><span data-ru="{esc(C.COMPANY['hours_ru'])}" data-en="{esc(C.COMPANY['hours_en'])}" data-kk="{esc(C.COMPANY['hours_kk'])}"></span></dd></div>
           </dl>
           <div class="card__bottom mono">
